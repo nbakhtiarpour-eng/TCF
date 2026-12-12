@@ -65,6 +65,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Vazirmatn","Segoe UI",Tahoma,
 @keyframes bob{50%{transform:translateY(-4px)}}
 .node .crown{position:absolute;bottom:-6px;left:-6px;background:#ffc800;color:#8a5b00;border-radius:999px;font-size:12px;padding:2px 6px;border:2px solid #fff}
 .nodelabel{font-size:12px;color:var(--muted);margin-top:12px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ugrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ucard{margin:0;cursor:pointer;text-align:center;border-bottom-width:5px;padding:14px 10px}.ucard .uic{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900}.empty-u{opacity:.6}.empty-u .uic{background:#e5e5e5;color:#999}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tools .btn{font-size:15px;padding:12px 8px}
 /* lesson */
@@ -150,386 +151,387 @@ label{display:block;font-weight:700;margin:10px 0 6px;font-size:14px}
    ===================================================================== */
 const WORDS = {
   reading: [
-{"fr": "faire ses devoirs", "fa": "تکلیف انجام دادن", "ex": "Je fais mes devoirs après l'école.", "exFa": "بعد از مدرسه تکالیفم را انجام می‌دهم.", "u": "سری ۱", "q": 1},
-{"fr": "chez + اسم شخص", "fa": "خانه‌ی کسی", "ex": "Je dîne chez Marie ce soir.", "exFa": "امشب خانه‌ی ماری شام می‌خورم.", "u": "سری ۱", "q": 1},
-{"fr": "rentrer", "fa": "برگشتن به خانه", "ex": "Je rentre à 18 heures.", "exFa": "ساعت ۶ برمی‌گردم خانه.", "u": "سری ۱", "q": 1},
-{"fr": "Bises / à ce soir", "fa": "بوس / تا امشب (پایان پیام دوستانه)", "ex": "Bises et à ce soir !", "exFa": "", "u": "سری ۱", "q": 1},
-{"fr": "l'accueil", "fa": "پذیرش، میز اطلاعات", "ex": "Demandez à l'accueil.", "exFa": "از پذیرش بپرسید.", "u": "سری ۱", "q": 2},
-{"fr": "fermé(e)", "fa": "بسته", "ex": "La banque est fermée le dimanche.", "exFa": "بانک یکشنبه‌ها بسته است.", "u": "سری ۱", "q": 2},
-{"fr": "toute la journée", "fa": "تمام روز", "ex": "Il pleut toute la journée.", "exFa": "تمام روز باران می‌بارد.", "u": "سری ۱", "q": 2},
-{"fr": "une affiche", "fa": "پوستر، اطلاعیه", "ex": "Je lis l'affiche sur le mur.", "exFa": "اطلاعیه روی دیوار را می‌خوانم.", "u": "سری ۱", "q": 2},
-{"fr": "servir à", "fa": "به کار رفتن برای", "ex": "Ce stylo sert à écrire.", "exFa": "این خودکار برای نوشتن است.", "u": "سری ۱", "q": 2},
-{"fr": "C'est d'accord", "fa": "قبول، باشه", "ex": "On se voit demain ? — C'est d'accord !", "exFa": "", "u": "سری ۱", "q": 3},
-{"fr": "RV (rendez-vous)", "fa": "قرار", "ex": "J'ai RV chez le médecin.", "exFa": "پیش دکتر وقت دارم.", "u": "سری ۱", "q": 3},
-{"fr": "les copines", "fa": "دوستان (دختر، خودمانی)", "ex": "Je sors avec les copines.", "exFa": "با دوستانم بیرون می‌روم.", "u": "سری ۱", "q": 3},
-{"fr": "déjeuner", "fa": "ناهار (خوردن)", "ex": "On déjeune à midi.", "exFa": "ظهر ناهار می‌خوریم.", "u": "سری ۱", "q": 3},
-{"fr": "Bisous", "fa": "بوس (پایان پیام صمیمی)", "ex": "À demain, bisous !", "exFa": "", "u": "سری ۱", "q": 3},
-{"fr": "la clientèle", "fa": "مشتریان", "ex": "Le magasin a une clientèle fidèle.", "exFa": "مغازه مشتریان وفاداری دارد.", "u": "سری ۱", "q": 4},
-{"fr": "actuellement", "fa": "در حال حاضر (نه «در واقع»!)", "ex": "Je suis actuellement à Paris.", "exFa": "الان در پاریس هستم.", "u": "سری ۱", "q": 4},
-{"fr": "jusqu'au", "fa": "تا (تاریخ)", "ex": "Le musée est fermé jusqu'au 5 mai.", "exFa": "", "u": "سری ۱", "q": 4},
-{"fr": "à partir du", "fa": "از … به بعد", "ex": "Les cours commencent à partir du 2.", "exFa": "", "u": "سری ۱", "q": 4},
-{"fr": "les horaires", "fa": "ساعات کاری", "ex": "Quels sont les horaires de la poste ?", "exFa": "", "u": "سری ۱", "q": 4},
-{"fr": "déménager", "fa": "اسباب‌کشی کردن", "ex": "Nous déménageons à Lyon.", "exFa": "", "u": "سری ۱", "q": 4},
-{"fr": "le propriétaire", "fa": "مالک", "ex": "Le propriétaire de l'appartement est gentil.", "exFa": "", "u": "سری ۱", "q": 4},
-{"fr": "rencontrer", "fa": "آشنا شدن، ملاقات کردن", "ex": "J'ai rencontré Paul à l'université.", "exFa": "با پل در دانشگاه آشنا شدم.", "u": "سری ۱", "q": 5},
-{"fr": "content(e) de + inf.", "fa": "خوشحال از", "ex": "Je suis contente de te voir.", "exFa": "خوشحالم که می‌بینمت.", "u": "سری ۱", "q": 5},
-{"fr": "X me manque", "fa": "دلم برای X تنگ است", "ex": "Ma famille me manque.", "exFa": "دلم برای خانواده‌ام تنگ شده.", "u": "سری ۱", "q": 5},
-{"fr": "suivre une formation", "fa": "دوره آموزشی گذراندن", "ex": "Je suis une formation en informatique.", "exFa": "", "u": "سری ۱", "q": 5},
-{"fr": "ma langue", "fa": "زبان (مادری) من", "ex": "Je parle ma langue avec ma mère.", "exFa": "", "u": "سری ۱", "q": 5},
-{"fr": "prévoir (prévu)", "fa": "برنامه‌ریزی کردن", "ex": "Nous avons prévu un voyage en mai.", "exFa": "", "u": "سری ۱", "q": 6},
-{"fr": "des réparations", "fa": "تعمیرات", "ex": "La voiture a besoin de réparations.", "exFa": "", "u": "سری ۱", "q": 6},
-{"fr": "des travaux", "fa": "کارهای ساختمانی، تعمیرات", "ex": "Il y a des travaux dans la rue.", "exFa": "در خیابان کار ساختمانی است.", "u": "سری ۱", "q": 6},
-{"fr": "Veuillez nous excuser", "fa": "لطفاً ما را ببخشید (رسمی)", "ex": "Veuillez nous excuser pour le retard.", "exFa": "", "u": "سری ۱", "q": 6},
-{"fr": "le bruit", "fa": "سر و صدا", "ex": "Il y a trop de bruit ici.", "exFa": "", "u": "سری ۱", "q": 6},
-{"fr": "les voisins", "fa": "همسایه‌ها", "ex": "Mes voisins sont sympathiques.", "exFa": "", "u": "سری ۱", "q": 6},
-{"fr": "quitter", "fa": "ترک کردن", "ex": "J'ai quitté Paris l'année dernière.", "exFa": "", "u": "سری ۱", "q": 7},
-{"fr": "s'installer", "fa": "ساکن شدن، جا افتادن", "ex": "Nous nous sommes installés à Nice.", "exFa": "در نیس ساکن شدیم.", "u": "سری ۱", "q": 7},
-{"fr": "chez nous", "fa": "خانه خودمان", "ex": "On est bien chez nous !", "exFa": "", "u": "سری ۱", "q": 7},
-{"fr": "fêter", "fa": "جشن گرفتن", "ex": "On fête son anniversaire samedi.", "exFa": "", "u": "سری ۱", "q": 7},
-{"fr": "le logement", "fa": "مسکن، خانه", "ex": "Il cherche un logement près de la gare.", "exFa": "", "u": "سری ۱", "q": 7},
-{"fr": "la retraite", "fa": "بازنشستگی", "ex": "Mon père prend sa retraite en juin.", "exFa": "", "u": "سری ۱", "q": 7},
-{"fr": "un poste (libre)", "fa": "جای خالی شغلی", "ex": "Il y a un poste libre au service clients.", "exFa": "", "u": "سری ۱", "q": 8},
-{"fr": "une association", "fa": "انجمن، مؤسسه غیرانتفاعی", "ex": "Elle travaille dans une association d'aide aux enfants.", "exFa": "", "u": "سری ۱", "q": 8},
-{"fr": "publier une annonce", "fa": "آگهی منتشر کردن", "ex": "J'ai publié une annonce pour vendre mon vélo.", "exFa": "", "u": "سری ۱", "q": 8},
-{"fr": "le salaire", "fa": "حقوق", "ex": "Le salaire est de 2000 euros.", "exFa": "", "u": "سری ۱", "q": 8},
-{"fr": "les coordonnées", "fa": "مشخصات تماس", "ex": "Laissez vos coordonnées, nous vous rappelons.", "exFa": "", "u": "سری ۱", "q": 8},
-{"fr": "un emploi", "fa": "شغل", "ex": "Il cherche un emploi à Lyon.", "exFa": "", "u": "سری ۱", "q": 8},
-{"fr": "une demande de remboursement", "fa": "درخواست بازپرداخت هزینه", "ex": "J'ai fait une demande de remboursement pour mon billet.", "exFa": "", "u": "سری ۱", "q": 9},
-{"fr": "le ticket de carte bancaire", "fa": "رسید کارت بانکی", "ex": "Gardez le ticket de carte bancaire.", "exFa": "", "u": "سری ۱", "q": 9},
-{"fr": "une attestation", "fa": "گواهی، تأییدیه", "ex": "Mon employeur m'a donné une attestation de travail.", "exFa": "", "u": "سری ۱", "q": 9},
-{"fr": "l'employeur", "fa": "کارفرما", "ex": "Mon employeur est très flexible.", "exFa": "", "u": "سری ۱", "q": 9},
-{"fr": "fournir", "fa": "ارائه دادن، تهیه کردن", "ex": "Vous devez fournir une photo.", "exFa": "", "u": "سری ۱", "q": 9},
-{"fr": "un titre de transport", "fa": "بلیت (حمل‌ونقل)", "ex": "Achetez votre titre de transport avant de monter.", "exFa": "", "u": "سری ۱", "q": 9},
-{"fr": "une recette", "fa": "دستور پخت، غذا", "ex": "C'est une recette de ma grand-mère.", "exFa": "", "u": "سری ۱", "q": 10},
-{"fr": "régional(e)", "fa": "محلی، منطقه‌ای", "ex": "J'aime la cuisine régionale.", "exFa": "", "u": "سری ۱", "q": 10},
-{"fr": "varié(e)", "fa": "متنوع", "ex": "Le menu est très varié.", "exFa": "", "u": "سری ۱", "q": 10},
-{"fr": "au tarif normal", "fa": "با قیمت معمولی", "ex": "Le billet est au tarif normal.", "exFa": "", "u": "سری ۱", "q": 10},
-{"fr": "à emporter", "fa": "بیرون‌بر", "ex": "Une pizza à emporter, s'il vous plaît.", "exFa": "", "u": "سری ۱", "q": 10},
-{"fr": "bon marché", "fa": "ارزان", "ex": "Ce restaurant est bon marché.", "exFa": "", "u": "سری ۱", "q": 10},
-{"fr": "faire connaître", "fa": "شناساندن، معرفی کردن", "ex": "Je veux faire connaître mon restaurant.", "exFa": "", "u": "سری ۱", "q": 11},
-{"fr": "une entreprise", "fa": "شرکت", "ex": "Elle a créé son entreprise en 2020.", "exFa": "", "u": "سری ۱", "q": 11},
-{"fr": "mettre une annonce", "fa": "آگهی گذاشتن", "ex": "J'ai mis une annonce sur Internet.", "exFa": "", "u": "سری ۱", "q": 11},
-{"fr": "une publicité", "fa": "تبلیغ", "ex": "Il y a trop de publicité à la télé.", "exFa": "", "u": "سری ۱", "q": 11},
-{"fr": "à faible coût", "fa": "کم‌هزینه", "ex": "On cherche un hôtel à faible coût.", "exFa": "", "u": "سری ۱", "q": 11},
-{"fr": "récolter / collecter des fonds", "fa": "جمع کردن پول", "ex": "L'école a récolté 500 euros pour le voyage.", "exFa": "", "u": "سری ۱", "q": 12},
-{"fr": "financer", "fa": "تأمین مالی کردن", "ex": "La ville finance ce projet.", "exFa": "", "u": "سری ۱", "q": 12},
-{"fr": "le déménagement", "fa": "اسباب‌کشی", "ex": "Le déménagement est prévu en juillet.", "exFa": "", "u": "سری ۱", "q": 12},
-{"fr": "inespéré", "fa": "فراتر از انتظار", "ex": "C'est un succès inespéré !", "exFa": "", "u": "سری ۱", "q": 12},
-{"fr": "s'agrandir", "fa": "بزرگ‌تر شدن", "ex": "Notre famille s'agrandit : un bébé arrive !", "exFa": "", "u": "سری ۱", "q": 12},
-{"fr": "un local", "fa": "محل، فضای تجاری", "ex": "Le magasin cherche un nouveau local.", "exFa": "", "u": "سری ۱", "q": 12},
-{"fr": "vaste", "fa": "وسیع، بزرگ", "ex": "La maison a un vaste jardin.", "exFa": "", "u": "سری ۱", "q": 12},
-{"fr": "le mobilier", "fa": "مبلمان", "ex": "Le mobilier du bureau est neuf.", "exFa": "", "u": "سری ۱", "q": 12},
-{"fr": "l'imprimante", "fa": "چاپگر", "ex": "L'imprimante n'a plus de papier.", "exFa": "", "u": "سری ۱", "q": 13},
-{"fr": "fonctionner", "fa": "کار کردن (دستگاه)", "ex": "Mon téléphone ne fonctionne pas.", "exFa": "", "u": "سری ۱", "q": 13},
-{"fr": "une consultation", "fa": "ویزیت پزشک", "ex": "Le docteur a dix consultations aujourd'hui.", "exFa": "", "u": "سری ۱", "q": 13},
-{"fr": "commander", "fa": "سفارش دادن", "ex": "J'ai commandé un livre sur Internet.", "exFa": "", "u": "سری ۱", "q": 13},
-{"fr": "l'encre", "fa": "جوهر", "ex": "Il n'y a plus d'encre noire.", "exFa": "", "u": "سری ۱", "q": 13},
-{"fr": "le matériel", "fa": "لوازم، تجهیزات", "ex": "On a besoin de matériel de bureau.", "exFa": "", "u": "سری ۱", "q": 13},
-{"fr": "un réparateur", "fa": "تعمیرکار", "ex": "J'appelle un réparateur pour la machine.", "exFa": "", "u": "سری ۱", "q": 13},
-{"fr": "laisser sans nouvelles", "fa": "بی‌خبر گذاشتن", "ex": "Désolé de t'avoir laissé sans nouvelles.", "exFa": "", "u": "سری ۱", "q": 14},
-{"fr": "se dérouler", "fa": "برگزار شدن، پیش رفتن", "ex": "La réunion s'est bien déroulée.", "exFa": "", "u": "سری ۱", "q": 14},
-{"fr": "supplémentaire", "fa": "اضافی", "ex": "J'ai payé une nuit supplémentaire.", "exFa": "", "u": "سری ۱", "q": 14},
-{"fr": "à cause de", "fa": "به خاطرِ (علت منفی)", "ex": "Le train est en retard à cause de la neige.", "exFa": "", "u": "سری ۱", "q": 14},
-{"fr": "annuler", "fa": "لغو کردن", "ex": "Le concert est annulé.", "exFa": "", "u": "سری ۱", "q": 14},
-{"fr": "se rendre à", "fa": "رفتن به", "ex": "Je me rends à Lyon demain.", "exFa": "", "u": "سری ۱", "q": 14},
-{"fr": "régler les frais", "fa": "پرداخت هزینه‌ها", "ex": "Il faut régler les frais avant lundi.", "exFa": "", "u": "سری ۱", "q": 14},
-{"fr": "co-fondateur", "fa": "هم‌بنیان‌گذار", "ex": "Il est le co-fondateur de cette start-up.", "exFa": "", "u": "سری ۱", "q": 15},
-{"fr": "la faune et la flore", "fa": "جانوران و گیاهان", "ex": "La faune et la flore de cette île sont riches.", "exFa": "", "u": "سری ۱", "q": 15},
-{"fr": "une randonnée", "fa": "پیاده‌روی در طبیعت", "ex": "On fait une randonnée en montagne.", "exFa": "", "u": "سری ۱", "q": 15},
-{"fr": "un accompagnateur", "fa": "راهنما، همراه", "ex": "L'accompagnateur explique l'histoire du lieu.", "exFa": "", "u": "سری ۱", "q": 15},
-{"fr": "faire partager", "fa": "به اشتراک گذاشتن", "ex": "Il aime faire partager sa passion.", "exFa": "", "u": "سری ۱", "q": 15},
-{"fr": "la condition physique", "fa": "آمادگی جسمانی", "ex": "Ce sport demande une bonne condition physique.", "exFa": "", "u": "سری ۱", "q": 15},
-{"fr": "une pointe de", "fa": "کمی، ذره‌ای", "ex": "Ajoutez une pointe de sel.", "exFa": "", "u": "سری ۱", "q": 15},
-{"fr": "la particularité", "fa": "ویژگی خاص", "ex": "La particularité de ce plat, c'est le citron.", "exFa": "", "u": "سری ۱", "q": 15},
-{"fr": "un garde-chasse", "fa": "محیط‌بان", "ex": "Le garde-chasse surveille la forêt.", "exFa": "", "u": "سری ۱", "q": 16},
-{"fr": "la capture", "fa": "گرفتن (حیوان)", "ex": "La capture du chat a été difficile.", "exFa": "", "u": "سری ۱", "q": 16},
-{"fr": "expatrier / déplacer", "fa": "منتقل کردن به جای دیگر", "ex": "On a déplacé les oiseaux vers une réserve.", "exFa": "", "u": "سری ۱", "q": 16},
-{"fr": "dévaster", "fa": "ویران کردن", "ex": "La tempête a dévasté la région.", "exFa": "", "u": "سری ۱", "q": 16},
-{"fr": "un incendie", "fa": "آتش‌سوزی", "ex": "Un incendie a détruit la forêt.", "exFa": "", "u": "سری ۱", "q": 16},
-{"fr": "se refaire une santé", "fa": "سلامتی را بازیافتن", "ex": "Il part à la mer pour se refaire une santé.", "exFa": "", "u": "سری ۱", "q": 16},
-{"fr": "les riverains", "fa": "ساکنان اطراف", "ex": "Les riverains se plaignent du bruit.", "exFa": "", "u": "سری ۱", "q": 16},
-{"fr": "attraper", "fa": "گرفتن", "ex": "Le chat a attrapé une souris.", "exFa": "", "u": "سری ۱", "q": 16},
-{"fr": "un avantage / un défaut", "fa": "مزیت / عیب", "ex": "Le défaut de cet appartement, c'est le bruit.", "exFa": "", "u": "سری ۱", "q": 17},
-{"fr": "effectuer ses études", "fa": "تحصیل کردن", "ex": "Elle a effectué ses études à Genève.", "exFa": "", "u": "سری ۱", "q": 17},
-{"fr": "dispenser (une formation)", "fa": "ارائه دادن (آموزش)", "ex": "Ce centre dispense des cours de langue.", "exFa": "", "u": "سری ۱", "q": 17},
-{"fr": "une filière", "fa": "رشته تحصیلی", "ex": "Il a choisi la filière scientifique.", "exFa": "", "u": "سری ۱", "q": 17},
-{"fr": "l'ouverture internationale", "fa": "ارتباط بین‌المللی", "ex": "Cette ville a une grande ouverture internationale.", "exFa": "", "u": "سری ۱", "q": 17},
-{"fr": "même si", "fa": "حتی اگر، با اینکه", "ex": "J'y vais même s'il pleut.", "exFa": "", "u": "سری ۱", "q": 17},
-{"fr": "en voie de disparition", "fa": "در حال نابودی", "ex": "Ce métier est en voie de disparition.", "exFa": "", "u": "سری ۱", "q": 18},
-{"fr": "se tromper", "fa": "اشتباه کردن", "ex": "Je me suis trompé de numéro.", "exFa": "", "u": "سری ۱", "q": 18},
-{"fr": "recherché(e)", "fa": "پرطرفدار، مورد تقاضا", "ex": "Les infirmiers sont très recherchés.", "exFa": "", "u": "سری ۱", "q": 18},
-{"fr": "au profit de", "fa": "به نفعِ، به جای", "ex": "On a fermé l'usine au profit d'un parc.", "exFa": "", "u": "سری ۱", "q": 18},
-{"fr": "toutefois / malgré", "fa": "با این حال / با وجودِ", "ex": "Malgré la pluie, on est sortis.", "exFa": "", "u": "سری ۱", "q": 18},
-{"fr": "la reconnaissance", "fa": "قدردانی، به رسمیت شناختن", "ex": "Il manque de reconnaissance au travail.", "exFa": "", "u": "سری ۱", "q": 18},
-{"fr": "valorisé(e)", "fa": "ارزشمند دانسته‌شده", "ex": "Ce travail est peu valorisé.", "exFa": "", "u": "سری ۱", "q": 18},
-{"fr": "un inconvénient", "fa": "عیب", "ex": "Le seul inconvénient, c'est le prix.", "exFa": "", "u": "سری ۱", "q": 18},
-{"fr": "le palmarès", "fa": "رده‌بندی، جدول برترین‌ها", "ex": "Ce film est en tête du palmarès.", "exFa": "", "u": "سری ۱", "q": 19},
-{"fr": "quasi obligatoire", "fa": "تقریباً اجباری", "ex": "L'anglais est quasi obligatoire dans ce métier.", "exFa": "", "u": "سری ۱", "q": 19},
-{"fr": "faire face à", "fa": "روبه‌رو شدن با", "ex": "L'entreprise doit faire face à la crise.", "exFa": "", "u": "سری ۱", "q": 19},
-{"fr": "la progression", "fa": "پیشرفت، رشد", "ex": "La progression du chômage inquiète.", "exFa": "", "u": "سری ۱", "q": 19},
-{"fr": "la montée en puissance", "fa": "قدرت گرفتن", "ex": "On voit la montée en puissance de l'Asie.", "exFa": "", "u": "سری ۱", "q": 19},
-{"fr": "un pays émergent", "fa": "کشور نوظهور", "ex": "Le Brésil est un pays émergent.", "exFa": "", "u": "سری ۱", "q": 19},
-{"fr": "dominant(e)", "fa": "مسلط، غالب", "ex": "C'est l'équipe dominante cette année.", "exFa": "", "u": "سری ۱", "q": 19},
-{"fr": "faire appel à", "fa": "کمک گرفتن از، استخدام کردن", "ex": "Nous faisons appel à un plombier.", "exFa": "", "u": "سری ۱", "q": 20},
-{"fr": "une attente", "fa": "انتظار (توقع)", "ex": "Je n'ai pas d'attentes particulières.", "exFa": "", "u": "سری ۱", "q": 20},
-{"fr": "vis-à-vis de", "fa": "در مورد، نسبت به", "ex": "Il est honnête vis-à-vis de ses clients.", "exFa": "", "u": "سری ۱", "q": 20},
-{"fr": "le comportement", "fa": "رفتار", "ex": "Son comportement en classe est parfait.", "exFa": "", "u": "سری ۱", "q": 20},
-{"fr": "saisonnier", "fa": "فصلی", "ex": "Il cherche un travail saisonnier à la plage.", "exFa": "", "u": "سری ۱", "q": 20},
-{"fr": "décrocher un job", "fa": "(به زحمت) کاری به دست آوردن", "ex": "Elle a décroché un job dans un café.", "exFa": "", "u": "سری ۱", "q": 20},
-{"fr": "avoir tout intérêt à", "fa": "به نفع کسی بودن که", "ex": "Tu as tout intérêt à partir tôt.", "exFa": "", "u": "سری ۱", "q": 20},
-{"fr": "démontrer / faire la preuve de", "fa": "نشان دادن، ثابت کردن", "ex": "Il a fait la preuve de son courage.", "exFa": "", "u": "سری ۱", "q": 20},
-{"fr": "Il est … heures", "fa": "ساعت … است", "ex": "Il est 8 heures, je pars.", "exFa": "ساعت ۸ است، می‌روم.", "u": "سری ۲", "q": 1},
-{"fr": "rentrer à la maison", "fa": "به خانه برگشتن", "ex": "Je rentre à la maison après le travail.", "exFa": "", "u": "سری ۲", "q": 1},
-{"fr": "arriver", "fa": "رسیدن", "ex": "Le bus arrive à 9 heures.", "exFa": "اتوبوس ساعت ۹ می‌رسد.", "u": "سری ۲", "q": 1},
-{"fr": "plus tard", "fa": "دیرتر، بعداً", "ex": "On parle plus tard ?", "exFa": "بعداً حرف بزنیم؟", "u": "سری ۲", "q": 1},
-{"fr": "Est-ce que tu veux … ?", "fa": "می‌خواهی …؟", "ex": "Est-ce que tu veux un café ?", "exFa": "", "u": "سری ۲", "q": 2},
-{"fr": "se retrouver", "fa": "همدیگر را دیدن (در جای مشخص)", "ex": "On se retrouve devant la gare ?", "exFa": "جلوی ایستگاه همدیگر را ببینیم؟", "u": "سری ۲", "q": 2},
-{"fr": "l'entrée", "fa": "ورودی", "ex": "Je t'attends à l'entrée.", "exFa": "", "u": "سری ۲", "q": 2},
-{"fr": "un quart d'heure", "fa": "یک ربع ساعت", "ex": "Le film commence dans un quart d'heure.", "exFa": "", "u": "سری ۲", "q": 2},
-{"fr": "À tout de suite !", "fa": "تا چند دقیقه دیگر!", "ex": "J'arrive, à tout de suite !", "exFa": "", "u": "سری ۲", "q": 2},
-{"fr": "proposer", "fa": "پیشنهاد دادن", "ex": "Je te propose un café.", "exFa": "", "u": "سری ۲", "q": 2},
-{"fr": "donner accès à", "fa": "اجازه ورود دادن به", "ex": "Ce badge donne accès au bureau.", "exFa": "", "u": "سری ۲", "q": 3},
-{"fr": "seulement", "fa": "فقط", "ex": "Le billet coûte seulement 5 euros.", "exFa": "", "u": "سری ۲", "q": 3},
-{"fr": "valable", "fa": "معتبر", "ex": "Ce ticket est valable une semaine.", "exFa": "این بلیت یک هفته اعتبار دارد.", "u": "سری ۲", "q": 3},
-{"fr": "minuit", "fa": "نیمه‌شب", "ex": "Le magasin ferme à minuit.", "exFa": "", "u": "سری ۲", "q": 3},
-{"fr": "du … au …", "fa": "از … تا …", "ex": "Je suis en vacances du 3 au 10 mai.", "exFa": "", "u": "سری ۲", "q": 3},
-{"fr": "Objet", "fa": "موضوع (ایمیل)", "ex": "Objet : réunion de lundi", "exFa": "", "u": "سری ۲", "q": 4},
-{"fr": "toujours", "fa": "هنوز (در این جمله)", "ex": "Tu habites toujours à Lyon ?", "exFa": "هنوز لیون زندگی می‌کنی؟", "u": "سری ۲", "q": 4},
-{"fr": "venir chercher qqn", "fa": "دنبال کسی آمدن", "ex": "Je viens te chercher à l'école.", "exFa": "", "u": "سری ۲", "q": 4},
-{"fr": "la gare", "fa": "ایستگاه قطار", "ex": "Le train part de la gare de Lyon.", "exFa": "", "u": "سری ۲", "q": 4},
-{"fr": "réserver une place", "fa": "جا رزرو کردن", "ex": "J'ai réservé une place dans le train.", "exFa": "", "u": "سری ۲", "q": 4},
-{"fr": "attendre", "fa": "منتظر ماندن", "ex": "Je t'attends devant la gare.", "exFa": "جلوی ایستگاه منتظرت هستم.", "u": "سری ۲", "q": 5},
-{"fr": "dans le froid", "fa": "در سرما", "ex": "J'ai attendu le bus dans le froid.", "exFa": "", "u": "سری ۲", "q": 5},
-{"fr": "N'oublie pas … !", "fa": "فراموش نکن…!", "ex": "N'oublie pas ton parapluie !", "exFa": "", "u": "سری ۲", "q": 5},
-{"fr": "se rencontrer", "fa": "همدیگر را دیدن", "ex": "On se rencontre à quelle heure ?", "exFa": "", "u": "سری ۲", "q": 5},
-{"fr": "confirmer / une confirmation", "fa": "تأیید کردن / تأیید", "ex": "Confirmez votre réservation par e-mail.", "exFa": "", "u": "سری ۲", "q": 5},
-{"fr": "pour faire suite à", "fa": "در پاسخ به، به دنبالِ", "ex": "Pour faire suite à notre appel, je vous envoie le document.", "exFa": "", "u": "سری ۲", "q": 6},
-{"fr": "le courrier", "fa": "نامه", "ex": "J'ai reçu votre courrier hier.", "exFa": "", "u": "سری ۲", "q": 6},
-{"fr": "avec grand plaisir", "fa": "با کمال میل", "ex": "Je viendrai avec grand plaisir.", "exFa": "", "u": "سری ۲", "q": 6},
-{"fr": "être accompagné de", "fa": "همراه کسی بودن", "ex": "Il est venu accompagné de sa femme.", "exFa": "", "u": "سری ۲", "q": 6},
-{"fr": "des renseignements", "fa": "اطلاعات", "ex": "Je voudrais des renseignements sur les horaires.", "exFa": "", "u": "سری ۲", "q": 6},
-{"fr": "une réclamation", "fa": "شکایت", "ex": "J'ai fait une réclamation au service client.", "exFa": "", "u": "سری ۲", "q": 6},
-{"fr": "un stage", "fa": "دوره کوتاه آموزشی", "ex": "J'ai fait un stage de cuisine.", "exFa": "", "u": "سری ۲", "q": 7},
-{"fr": "récupérer", "fa": "پس گرفتن، بازیابی", "ex": "J'ai récupéré mon sac à l'accueil.", "exFa": "", "u": "سری ۲", "q": 7},
-{"fr": "le permis de conduire", "fa": "گواهینامه رانندگی", "ex": "Elle a eu son permis de conduire.", "exFa": "", "u": "سری ۲", "q": 7},
-{"fr": "prix intéressants", "fa": "قیمت‌های خوب", "ex": "Ce magasin a des prix intéressants.", "exFa": "", "u": "سری ۲", "q": 7},
-{"fr": "s'inscrire", "fa": "ثبت‌نام کردن", "ex": "Inscrivez-vous avant lundi.", "exFa": "", "u": "سری ۲", "q": 7},
-{"fr": "une notice", "fa": "دفترچه راهنما (استفاده از دستگاه)", "ex": "Lisez la notice avant d'utiliser l'appareil.", "exFa": "", "u": "سری ۲", "q": 7},
-{"fr": "une consigne", "fa": "دستورالعمل", "ex": "Respectez les consignes de sécurité.", "exFa": "", "u": "سری ۲", "q": 7},
-{"fr": "plein tarif / tarif réduit", "fa": "قیمت کامل / تخفیف‌دار", "ex": "Le tarif réduit est pour les étudiants.", "exFa": "", "u": "سری ۲", "q": 8},
-{"fr": "hors", "fa": "به‌جز، خارج از", "ex": "Le prix est de 20 euros, hors boissons.", "exFa": "", "u": "سری ۲", "q": 8},
-{"fr": "une exposition temporaire", "fa": "نمایشگاه موقت", "ex": "Il y a une exposition temporaire sur Picasso.", "exFa": "", "u": "سری ۲", "q": 8},
-{"fr": "gratuit", "fa": "رایگان", "ex": "L'entrée est gratuite le dimanche.", "exFa": "", "u": "سری ۲", "q": 8},
-{"fr": "un demandeur d'emploi", "fa": "جویای کار، بیکار", "ex": "Les demandeurs d'emploi ont une réduction.", "exFa": "", "u": "سری ۲", "q": 8},
-{"fr": "un panneau", "fa": "تابلو", "ex": "Le panneau indique la sortie.", "exFa": "", "u": "سری ۲", "q": 8},
-{"fr": "tard", "fa": "دیر", "ex": "Je me couche tard le samedi.", "exFa": "", "u": "سری ۲", "q": 9},
-{"fr": "donner à manger à", "fa": "غذا دادن به", "ex": "Je donne à manger aux oiseaux.", "exFa": "", "u": "سری ۲", "q": 9},
-{"fr": "nourrir", "fa": "غذا دادن", "ex": "Il faut nourrir le chien deux fois par jour.", "exFa": "", "u": "سری ۲", "q": 9},
-{"fr": "une boîte", "fa": "قوطی (کنسرو)", "ex": "Ouvre une boîte de thon.", "exFa": "", "u": "سری ۲", "q": 9},
-{"fr": "le frigo", "fa": "یخچال", "ex": "Le lait est dans le frigo.", "exFa": "", "u": "سری ۲", "q": 9},
-{"fr": "faire des courses", "fa": "خرید کردن", "ex": "Je fais les courses le samedi.", "exFa": "", "u": "سری ۲", "q": 9},
-{"fr": "se terminer", "fa": "تمام شدن", "ex": "Le film se termine à 22 h.", "exFa": "", "u": "سری ۲", "q": 10},
-{"fr": "fêter ça", "fa": "جشن گرفتنِ این", "ex": "Tu as ton diplôme ? Il faut fêter ça !", "exFa": "", "u": "سری ۲", "q": 10},
-{"fr": "ramener en voiture", "fa": "با ماشین رساندن", "ex": "Je peux te ramener en voiture.", "exFa": "", "u": "سری ۲", "q": 10},
-{"fr": "l'emménagement", "fa": "نقل مکان به خانه جدید", "ex": "L'emménagement est prévu samedi.", "exFa": "", "u": "سری ۲", "q": 10},
-{"fr": "un anniversaire", "fa": "تولد", "ex": "Bon anniversaire !", "exFa": "", "u": "سری ۲", "q": 10},
-{"fr": "avoir l'honneur de", "fa": "افتخار داشتن (نامه رسمی)", "ex": "J'ai l'honneur de vous présenter ma candidature.", "exFa": "", "u": "سری ۲", "q": 11},
-{"fr": "la naissance", "fa": "تولد (به دنیا آمدن)", "ex": "Ils annoncent la naissance de leur fille.", "exFa": "", "u": "سری ۲", "q": 11},
-{"fr": "aussi (اول جمله)", "fa": "بنابراین", "ex": "Il pleut. Aussi, nous restons à la maison.", "exFa": "", "u": "سری ۲", "q": 11},
-{"fr": "je souhaiterais", "fa": "مایلم (مؤدبانه)", "ex": "Je souhaiterais parler au directeur.", "exFa": "", "u": "سری ۲", "q": 11},
-{"fr": "bénéficier de", "fa": "استفاده کردن از، برخوردار شدن", "ex": "Les étudiants bénéficient d'une réduction.", "exFa": "", "u": "سری ۲", "q": 11},
-{"fr": "des jours de congé", "fa": "روزهای مرخصی", "ex": "J'ai pris trois jours de congé.", "exFa": "", "u": "سری ۲", "q": 11},
-{"fr": "conformément à", "fa": "طبقِ", "ex": "Conformément à la loi, le magasin ferme le dimanche.", "exFa": "", "u": "سری ۲", "q": 11},
-{"fr": "le portefeuille", "fa": "کیف پول (اینجا: بودجه)", "ex": "J'ai perdu mon portefeuille.", "exFa": "", "u": "سری ۲", "q": 12},
-{"fr": "en baisse de", "fa": "با کاهشِ", "ex": "Les prix sont en baisse de 5 %.", "exFa": "", "u": "سری ۲", "q": 12},
-{"fr": "à temps plein", "fa": "تمام‌وقت", "ex": "Elle travaille à temps plein.", "exFa": "", "u": "سری ۲", "q": 12},
-{"fr": "estimer", "fa": "فکر کردن، برآورد کردن", "ex": "J'estime que c'est trop cher.", "exFa": "", "u": "سری ۲", "q": 12},
-{"fr": "hors de portée", "fa": "دور از دسترس", "ex": "Ce voyage est hors de portée pour nous.", "exFa": "", "u": "سری ۲", "q": 12},
-{"fr": "la majorité / la moitié", "fa": "اکثریت / نصف", "ex": "La majorité des élèves a réussi.", "exFa": "", "u": "سری ۲", "q": 12},
-{"fr": "une enquête", "fa": "نظرسنجی، تحقیق", "ex": "Une enquête montre que les jeunes lisent moins.", "exFa": "", "u": "سری ۲", "q": 12},
-{"fr": "un établissement", "fa": "مؤسسه (مدرسه، دانشگاه، هتل)", "ex": "C'est un établissement privé.", "exFa": "", "u": "سری ۲", "q": 13},
-{"fr": "un dossier d'inscription", "fa": "پرونده ثبت‌نام", "ex": "Envoyez votre dossier d'inscription avant le 1er mars.", "exFa": "", "u": "سری ۲", "q": 13},
-{"fr": "faire parvenir", "fa": "ارسال کردن (رسمی)", "ex": "Nous vous ferons parvenir votre carte.", "exFa": "", "u": "سری ۲", "q": 13},
-{"fr": "s'adresser à", "fa": "مراجعه کردن به", "ex": "Adressez-vous à l'accueil.", "exFa": "", "u": "سری ۲", "q": 13},
-{"fr": "la suite donnée à", "fa": "نتیجه / پیگیری انجام‌شده برای", "ex": "Quelle suite a été donnée à ma demande ?", "exFa": "", "u": "سری ۲", "q": 13},
-{"fr": "le recrutement", "fa": "استخدام", "ex": "Le recrutement commence en juin.", "exFa": "", "u": "سری ۲", "q": 13},
-{"fr": "réunir", "fa": "جمع کردن", "ex": "Le livre réunit des recettes du monde entier.", "exFa": "", "u": "سری ۲", "q": 14},
-{"fr": "les actualités", "fa": "اخبار", "ex": "Je regarde les actualités à 20 h.", "exFa": "", "u": "سری ۲", "q": 14},
-{"fr": "comique / drôle", "fa": "خنده‌دار", "ex": "Ce film est très drôle.", "exFa": "", "u": "سری ۲", "q": 14},
-{"fr": "un cambrioleur", "fa": "دزد (خانه)", "ex": "Le cambrioleur est entré par la fenêtre.", "exFa": "", "u": "سری ۲", "q": 14},
-{"fr": "insolite", "fa": "عجیب، غیرعادی", "ex": "C'est une histoire insolite.", "exFa": "", "u": "سری ۲", "q": 14},
-{"fr": "tiré de", "fa": "گرفته‌شده از", "ex": "Ce film est tiré d'un roman.", "exFa": "", "u": "سری ۲", "q": 14},
-{"fr": "la vie quotidienne", "fa": "زندگی روزمره", "ex": "Le stress fait partie de la vie quotidienne.", "exFa": "", "u": "سری ۲", "q": 14},
-{"fr": "un salon", "fa": "نمایشگاه، همایش", "ex": "Je vais au salon du livre.", "exFa": "", "u": "سری ۲", "q": 15},
-{"fr": "diplômé(e) en", "fa": "فارغ‌التحصیل رشتهِ", "ex": "Elle est diplômée en droit.", "exFa": "", "u": "سری ۲", "q": 15},
-{"fr": "dynamique", "fa": "پرانرژی", "ex": "Nous cherchons une personne dynamique.", "exFa": "", "u": "سری ۲", "q": 15},
-{"fr": "se munir de", "fa": "با خود آوردن", "ex": "Munissez-vous d'une pièce d'identité.", "exFa": "", "u": "سری ۲", "q": 15},
-{"fr": "un CV", "fa": "رزومه", "ex": "J'envoie mon CV à l'entreprise.", "exFa": "", "u": "سری ۲", "q": 15},
-{"fr": "le but", "fa": "هدف", "ex": "Quel est le but de ce voyage ?", "exFa": "", "u": "سری ۲", "q": 15},
-{"fr": "une collecte de sang", "fa": "خون‌گیری، اهدای خون", "ex": "Il y a une collecte de sang à la mairie.", "exFa": "", "u": "سری ۲", "q": 16},
-{"fr": "donner son sang", "fa": "خون اهدا کردن", "ex": "Je donne mon sang deux fois par an.", "exFa": "", "u": "سری ۲", "q": 16},
-{"fr": "un donneur", "fa": "اهداکننده", "ex": "Les donneurs reçoivent une collation.", "exFa": "", "u": "سری ۲", "q": 16},
-{"fr": "subvenir à des besoins", "fa": "نیاز را تأمین کردن", "ex": "Il travaille pour subvenir aux besoins de sa famille.", "exFa": "", "u": "سری ۲", "q": 16},
-{"fr": "se faire connaître", "fa": "خود را معرفی کردن", "ex": "Les volontaires peuvent se faire connaître à l'accueil.", "exFa": "", "u": "سری ۲", "q": 16},
-{"fr": "solliciter", "fa": "درخواست کردن از", "ex": "On vous sollicitera en cas de besoin.", "exFa": "", "u": "سری ۲", "q": 16},
-{"fr": "compter sur", "fa": "حساب کردن روی", "ex": "Je compte sur toi !", "exFa": "", "u": "سری ۲", "q": 16},
-{"fr": "un bon cadeau / bon d'achat", "fa": "بن هدیه، کارت خرید", "ex": "J'ai reçu un bon cadeau de 20 euros.", "exFa": "", "u": "سری ۲", "q": 17},
-{"fr": "pour … euros d'achat", "fa": "برای خریدِ … یورو", "ex": "Livraison gratuite pour 30 euros d'achat.", "exFa": "", "u": "سری ۲", "q": 17},
-{"fr": "dépenser", "fa": "خرج کردن", "ex": "J'ai dépensé 100 euros au marché.", "exFa": "", "u": "سری ۲", "q": 17},
-{"fr": "au moins", "fa": "دست‌کم", "ex": "Il faut au moins deux heures.", "exFa": "", "u": "سری ۲", "q": 17},
-{"fr": "rembourser", "fa": "پول را پس دادن", "ex": "Le magasin m'a remboursé.", "exFa": "", "u": "سری ۲", "q": 17},
-{"fr": "gagner", "fa": "بردن", "ex": "Il a gagné un voyage.", "exFa": "", "u": "سری ۲", "q": 17},
-{"fr": "avoir lieu", "fa": "برگزار شدن", "ex": "Le concert aura lieu au parc.", "exFa": "", "u": "سری ۲", "q": 18},
-{"fr": "reporter", "fa": "به تعویق انداختن", "ex": "La réunion est reportée à jeudi.", "exFa": "", "u": "سری ۲", "q": 18},
-{"fr": "ultérieurement", "fa": "بعداً (زمان نامشخص)", "ex": "Nous vous contacterons ultérieurement.", "exFa": "", "u": "سری ۲", "q": 18},
-{"fr": "souffrant(e)", "fa": "بیمار، ناخوش", "ex": "Le professeur est souffrant aujourd'hui.", "exFa": "", "u": "سری ۲", "q": 18},
-{"fr": "une émission", "fa": "برنامه (تلویزیونی/رادیویی)", "ex": "J'écoute cette émission tous les matins.", "exFa": "", "u": "سری ۲", "q": 19},
-{"fr": "un vœu", "fa": "آرزو", "ex": "Mon vœu le plus cher est de voyager.", "exFa": "", "u": "سری ۲", "q": 19},
-{"fr": "les coulisses", "fa": "پشت صحنه", "ex": "On a visité les coulisses du théâtre.", "exFa": "", "u": "سری ۲", "q": 19},
-{"fr": "être de plus en plus nombreux à", "fa": "هر بار تعداد بیشتری …", "ex": "Les jeunes sont de plus en plus nombreux à lire en ligne.", "exFa": "", "u": "سری ۲", "q": 19},
-{"fr": "éclairer qqn sur", "fa": "روشن کردن کسی درباره", "ex": "Ce livre m'a éclairé sur l'histoire.", "exFa": "", "u": "سری ۲", "q": 19},
-{"fr": "la rédaction", "fa": "تحریریه", "ex": "La rédaction du journal travaille la nuit.", "exFa": "", "u": "سری ۲", "q": 19},
-{"fr": "rediffuser", "fa": "پخش مجدد", "ex": "Le match sera rediffusé ce soir.", "exFa": "", "u": "سری ۲", "q": 19},
-{"fr": "perfectible", "fa": "قابل بهتر شدن", "ex": "Ton devoir est bon, mais perfectible.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "rassurant", "fa": "اطمینان‌بخش", "ex": "Les résultats sont rassurants.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "au fil des ans", "fa": "در گذر سال‌ها", "ex": "Au fil des ans, la ville a changé.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "la familiarité", "fa": "زبان خودمانی، غیررسمی بودن", "ex": "Il parle à son chef avec trop de familiarité.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "la dégradation", "fa": "افت، خراب شدن", "ex": "On observe une dégradation de la qualité.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "un bafouillage / un lapsus", "fa": "تپق زدن / اشتباه لپی", "ex": "Il a fait un lapsus pendant son discours.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "maladroit", "fa": "ناشیانه، نامناسب", "ex": "C'est une phrase un peu maladroite.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "excusable", "fa": "قابل بخشش", "ex": "Cette erreur est excusable.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "la convivialité", "fa": "صمیمیت، حس دوستانه", "ex": "J'aime la convivialité de ce café.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "dans une certaine mesure", "fa": "تا حدی", "ex": "Je suis d'accord, dans une certaine mesure.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "se permettre", "fa": "به خود اجازه دادن", "ex": "Je me permets de vous écrire.", "exFa": "", "u": "سری ۲", "q": 20},
-{"fr": "découvrir", "fa": "کشف کردن، آشنا شدن با", "ex": "Je veux découvrir la cuisine japonaise.", "exFa": "", "u": "سری ۳", "q": 1},
-{"fr": "une culture", "fa": "فرهنگ", "ex": "J'aime les autres cultures.", "exFa": "", "u": "سری ۳", "q": 1},
-{"fr": "une leçon", "fa": "درس", "ex": "Elle prend des leçons de piano.", "exFa": "او کلاس پیانو می‌رود.", "u": "سری ۳", "q": 1},
-{"fr": "un cours", "fa": "کلاس، درس", "ex": "J'ai un cours de français le lundi.", "exFa": "", "u": "سری ۳", "q": 1},
-{"fr": "à la maison", "fa": "در خانه", "ex": "Je travaille à la maison.", "exFa": "", "u": "سری ۳", "q": 1},
-{"fr": "faire confiance à", "fa": "اعتماد کردن به", "ex": "Je fais confiance à mon médecin.", "exFa": "", "u": "سری ۳", "q": 2},
-{"fr": "un envoi", "fa": "ارسال، مرسوله", "ex": "Cet envoi est urgent.", "exFa": "", "u": "سری ۳", "q": 2},
-{"fr": "un paquet / un colis", "fa": "بسته", "ex": "J'ai reçu un colis ce matin.", "exFa": "", "u": "سری ۳", "q": 2},
-{"fr": "à domicile", "fa": "در محل منزل", "ex": "Livraison à domicile gratuite.", "exFa": "", "u": "سری ۳", "q": 2},
-{"fr": "le monde entier", "fa": "تمام دنیا", "ex": "Ce produit est vendu dans le monde entier.", "exFa": "", "u": "سری ۳", "q": 2},
-{"fr": "stocker", "fa": "انبار کردن", "ex": "On stocke les cartons à la cave.", "exFa": "", "u": "سری ۳", "q": 2},
-{"fr": "bien arriver", "fa": "سالم رسیدن", "ex": "Je suis bien arrivée à Paris.", "exFa": "", "u": "سری ۳", "q": 3},
-{"fr": "chez moi", "fa": "خانه من", "ex": "Viens chez moi ce soir !", "exFa": "", "u": "سری ۳", "q": 3},
-{"fr": "appeler", "fa": "زنگ زدن", "ex": "Je t'appelle ce soir.", "exFa": "", "u": "سری ۳", "q": 3},
-{"fr": "Je t'embrasse", "fa": "می‌بوسمت (پایان پیام صمیمی)", "ex": "À bientôt, je t'embrasse.", "exFa": "", "u": "سری ۳", "q": 3},
-{"fr": "le déjeuner", "fa": "ناهار", "ex": "Le déjeuner est à midi.", "exFa": "", "u": "سری ۳", "q": 4},
-{"fr": "un repas", "fa": "وعده غذایی", "ex": "On prend trois repas par jour.", "exFa": "", "u": "سری ۳", "q": 4},
-{"fr": "l'ascenseur", "fa": "آسانسور", "ex": "L'ascenseur est en panne.", "exFa": "", "u": "سری ۳", "q": 4},
-{"fr": "une réunion", "fa": "جلسه", "ex": "La réunion commence à 10 h.", "exFa": "", "u": "سری ۳", "q": 4},
-{"fr": "des courses", "fa": "خرید", "ex": "Je fais les courses au marché.", "exFa": "", "u": "سری ۳", "q": 4},
-{"fr": "Pouvons-nous… ?", "fa": "آیا می‌توانیم…؟", "ex": "Pouvons-nous parler demain ?", "exFa": "", "u": "سری ۳", "q": 5},
-{"fr": "le bureau", "fa": "دفتر کار", "ex": "Je suis dans mon bureau.", "exFa": "", "u": "سری ۳", "q": 5},
-{"fr": "demain matin", "fa": "فردا صبح", "ex": "Je pars demain matin.", "exFa": "", "u": "سری ۳", "q": 5},
-{"fr": "souhaiter", "fa": "خواستن، مایل بودن", "ex": "Je souhaite parler au directeur.", "exFa": "", "u": "سری ۳", "q": 5},
-{"fr": "un diplôme", "fa": "مدرک تحصیلی", "ex": "Il a un diplôme d'ingénieur.", "exFa": "", "u": "سری ۳", "q": 6},
-{"fr": "une offre", "fa": "پیشنهاد (شغلی)", "ex": "Il y a beaucoup d'offres d'emploi.", "exFa": "", "u": "سری ۳", "q": 6},
-{"fr": "un métier", "fa": "حرفه", "ex": "Quel métier veux-tu faire ?", "exFa": "", "u": "سری ۳", "q": 6},
-{"fr": "signer un contrat", "fa": "قرارداد امضا کردن", "ex": "Elle a signé un contrat de travail.", "exFa": "", "u": "سری ۳", "q": 6},
-{"fr": "l'ouverture / la fermeture", "fa": "باز شدن / بسته شدن", "ex": "La fermeture est à 19 h.", "exFa": "", "u": "سری ۳", "q": 7},
-{"fr": "se promener", "fa": "قدم زدن", "ex": "On se promène au bord de la mer.", "exFa": "", "u": "سری ۳", "q": 7},
-{"fr": "après", "fa": "بعد از", "ex": "On mange après le film.", "exFa": "", "u": "سری ۳", "q": 7},
-{"fr": "des pommes", "fa": "سیب", "ex": "J'achète un kilo de pommes.", "exFa": "", "u": "سری ۳", "q": 8},
-{"fr": "une salade", "fa": "کاهو (و سالاد)", "ex": "Je lave la salade.", "exFa": "", "u": "سری ۳", "q": 8},
-{"fr": "un mouchoir en papier", "fa": "دستمال کاغذی", "ex": "Tu as un mouchoir en papier ?", "exFa": "", "u": "سری ۳", "q": 8},
-{"fr": "une épicerie", "fa": "بقالی، خواربارفروشی", "ex": "L'épicerie est ouverte le dimanche.", "exFa": "", "u": "سری ۳", "q": 8},
-{"fr": "une boucherie", "fa": "قصابی", "ex": "J'achète la viande à la boucherie.", "exFa": "", "u": "سری ۳", "q": 8},
-{"fr": "une boulangerie", "fa": "نانوایی", "ex": "Je prends du pain à la boulangerie.", "exFa": "", "u": "سری ۳", "q": 8},
-{"fr": "une poissonnerie", "fa": "ماهی‌فروشی", "ex": "La poissonnerie vend du saumon.", "exFa": "", "u": "سری ۳", "q": 8},
-{"fr": "rappeler", "fa": "یادآوری کردن", "ex": "Je te rappelle le rendez-vous de demain.", "exFa": "", "u": "سری ۳", "q": 9},
-{"fr": "un panier-repas", "fa": "غذای بسته‌بندی", "ex": "On a commandé des paniers-repas.", "exFa": "", "u": "سری ۳", "q": 9},
-{"fr": "la séance", "fa": "جلسه", "ex": "La séance a duré trois heures.", "exFa": "", "u": "سری ۳", "q": 9},
-{"fr": "un dossier à traiter", "fa": "پرونده برای رسیدگی", "ex": "J'ai dix dossiers à traiter.", "exFa": "", "u": "سری ۳", "q": 9},
-{"fr": "informer / prévenir", "fa": "خبر دادن", "ex": "Préviens-moi si tu es en retard.", "exFa": "", "u": "سری ۳", "q": 9},
-{"fr": "les services concernés", "fa": "بخش‌های مربوط", "ex": "Contactez les services concernés.", "exFa": "", "u": "سری ۳", "q": 9},
-{"fr": "en raison de", "fa": "به دلیلِ", "ex": "Le train est annulé en raison de la grève.", "exFa": "", "u": "سری ۳", "q": 10},
-{"fr": "l'accès", "fa": "ورود، دسترسی", "ex": "L'accès au parking est gratuit.", "exFa": "", "u": "سری ۳", "q": 10},
-{"fr": "côté", "fa": "سمتِ", "ex": "L'entrée est côté jardin.", "exFa": "", "u": "سری ۳", "q": 10},
-{"fr": "inclus", "fa": "با احتساب، شامل", "ex": "Du lundi au vendredi inclus.", "exFa": "", "u": "سری ۳", "q": 10},
-{"fr": "la gêne occasionnée", "fa": "زحمت ایجادشده", "ex": "Excusez-nous pour la gêne occasionnée.", "exFa": "", "u": "سری ۳", "q": 10},
-{"fr": "la nouvelle année", "fa": "سال نو", "ex": "Bonne nouvelle année !", "exFa": "", "u": "سری ۳", "q": 11},
-{"fr": "le réveillon", "fa": "جشن شب سال نو (یا شب کریسمس)", "ex": "On fait le réveillon chez mes parents.", "exFa": "", "u": "سری ۳", "q": 11},
-{"fr": "une tenue décontractée", "fa": "لباس راحت، غیررسمی", "ex": "Tenue décontractée acceptée.", "exFa": "", "u": "سری ۳", "q": 11},
-{"fr": "entre amis", "fa": "بین دوستان", "ex": "On dîne entre amis samedi.", "exFa": "", "u": "سری ۳", "q": 11},
-{"fr": "un mariage", "fa": "عروسی", "ex": "Ils ont invité 100 personnes au mariage.", "exFa": "", "u": "سری ۳", "q": 11},
-{"fr": "un spectacle", "fa": "نمایش", "ex": "Le spectacle commence à 20 h.", "exFa": "", "u": "سری ۳", "q": 11},
-{"fr": "participer à", "fa": "شرکت کردن در", "ex": "Je participe à un concours.", "exFa": "", "u": "سری ۳", "q": 12},
-{"fr": "un tour automobile / une course", "fa": "مسابقه رالی / مسابقه", "ex": "La course commence demain.", "exFa": "", "u": "سری ۳", "q": 12},
-{"fr": "la nourriture", "fa": "غذا", "ex": "La nourriture est bonne ici.", "exFa": "", "u": "سری ۳", "q": 12},
-{"fr": "rechercher des solutions pour", "fa": "دنبال راهی بودن برای", "ex": "Je recherche une solution pour payer mon loyer.", "exFa": "", "u": "سری ۳", "q": 12},
-{"fr": "avoir besoin de", "fa": "نیاز داشتن به", "ex": "J'ai besoin d'argent.", "exFa": "", "u": "سری ۳", "q": 12},
-{"fr": "rendre", "fa": "تحویل دادن", "ex": "Rendez vos devoirs lundi.", "exFa": "", "u": "سری ۳", "q": 13},
-{"fr": "au plus tard", "fa": "حداکثر تا، دیرترین زمان", "ex": "Répondez au plus tard jeudi.", "exFa": "", "u": "سری ۳", "q": 13},
-{"fr": "une demande de congés", "fa": "درخواست مرخصی", "ex": "J'ai fait ma demande de congés.", "exFa": "", "u": "سری ۳", "q": 13},
-{"fr": "la période estivale", "fa": "فصل تابستان", "ex": "Le magasin ferme pendant la période estivale.", "exFa": "", "u": "سری ۳", "q": 13},
-{"fr": "dûment complété", "fa": "به‌درستی پر شده", "ex": "Le formulaire doit être dûment complété.", "exFa": "", "u": "سری ۳", "q": 13},
-{"fr": "poser ses congés / vacances", "fa": "مرخصی ثبت کردن", "ex": "J'ai posé mes vacances en août.", "exFa": "", "u": "سری ۳", "q": 13},
-{"fr": "un courrier (non) adressé", "fa": "نامه (بدون) نام گیرنده", "ex": "Je reçois beaucoup de courrier non adressé.", "exFa": "", "u": "سری ۳", "q": 14},
-{"fr": "la boîte aux lettres", "fa": "صندوق نامه", "ex": "Il y a une lettre dans la boîte aux lettres.", "exFa": "", "u": "سری ۳", "q": 14},
-{"fr": "or", "fa": "اما، با این حال (در استدلال)", "ex": "Il veut partir. Or, il n'a pas d'argent.", "exFa": "", "u": "سری ۳", "q": 14},
-{"fr": "il vaudrait mieux", "fa": "بهتر است", "ex": "Il vaudrait mieux partir tôt.", "exFa": "", "u": "سری ۳", "q": 14},
-{"fr": "un autocollant", "fa": "برچسب", "ex": "J'ai mis un autocollant sur ma voiture.", "exFa": "", "u": "سری ۳", "q": 14},
-{"fr": "gratuitement", "fa": "رایگان", "ex": "Le guide est disponible gratuitement.", "exFa": "", "u": "سری ۳", "q": 14},
-{"fr": "semblable à", "fa": "شبیه به", "ex": "Ce gâteau est semblable à celui de ma mère.", "exFa": "", "u": "سری ۳", "q": 15},
-{"fr": "circuler", "fa": "حرکت کردن (وسیله نقلیه)", "ex": "Les bus circulent toute la nuit.", "exFa": "", "u": "سری ۳", "q": 15},
-{"fr": "une file de voitures", "fa": "صف ماشین‌ها", "ex": "Il y a une longue file de voitures.", "exFa": "", "u": "سری ۳", "q": 15},
-{"fr": "dégager le trafic", "fa": "ترافیک را باز کردن", "ex": "Le nouveau pont va dégager le trafic.", "exFa": "", "u": "سری ۳", "q": 15},
-{"fr": "un embouteillage", "fa": "راه‌بندان", "ex": "Je suis bloqué dans un embouteillage.", "exFa": "", "u": "سری ۳", "q": 15},
-{"fr": "un atout", "fa": "امتیاز، نقطه قوت", "ex": "Parler anglais est un atout.", "exFa": "", "u": "سری ۳", "q": 15},
-{"fr": "un feu", "fa": "چراغ (راهنما)", "ex": "Le feu est rouge.", "exFa": "", "u": "سری ۳", "q": 15},
-{"fr": "le juste équilibre", "fa": "تعادل درست", "ex": "Il faut trouver le juste équilibre entre travail et repos.", "exFa": "", "u": "سری ۳", "q": 16},
-{"fr": "le principal", "fa": "مدیر مدرسه", "ex": "Le principal a parlé aux parents.", "exFa": "", "u": "سری ۳", "q": 16},
-{"fr": "un survêtement", "fa": "لباس ورزشی، گرمکن", "ex": "Il porte un survêtement pour courir.", "exFa": "", "u": "سری ۳", "q": 16},
-{"fr": "la propreté", "fa": "تمیزی", "ex": "La propreté de la cuisine est importante.", "exFa": "", "u": "سری ۳", "q": 16},
-{"fr": "l'hygiène", "fa": "بهداشت", "ex": "Lavez-vous les mains : c'est une question d'hygiène.", "exFa": "", "u": "سری ۳", "q": 16},
-{"fr": "habillé", "fa": "رسمی، شیک (لباس)", "ex": "Ce soir, c'est une soirée habillée.", "exFa": "", "u": "سری ۳", "q": 16},
-{"fr": "s'enrhumer", "fa": "سرما خوردن", "ex": "Couvre-toi, tu vas t'enrhumer !", "exFa": "", "u": "سری ۳", "q": 16},
-{"fr": "s'improviser", "fa": "بدون آمادگی انجام شدن", "ex": "La cuisine, ça ne s'improvise pas !", "exFa": "", "u": "سری ۳", "q": 17},
-{"fr": "s'entraîner", "fa": "تمرین کردن", "ex": "Je m'entraîne trois fois par semaine.", "exFa": "", "u": "سری ۳", "q": 17},
-{"fr": "surmonter", "fa": "غلبه کردن بر", "ex": "Elle a surmonté sa peur.", "exFa": "", "u": "سری ۳", "q": 17},
-{"fr": "la douleur", "fa": "درد", "ex": "J'ai une douleur au dos.", "exFa": "", "u": "سری ۳", "q": 17},
-{"fr": "une épreuve", "fa": "مسابقه، آزمون", "ex": "L'épreuve dure trois heures.", "exFa": "", "u": "سری ۳", "q": 17},
-{"fr": "hebdomadaire", "fa": "هفتگی", "ex": "C'est un magazine hebdomadaire.", "exFa": "", "u": "سری ۳", "q": 17},
-{"fr": "réparti en", "fa": "تقسیم‌شده در", "ex": "Le travail est réparti en trois parties.", "exFa": "", "u": "سری ۳", "q": 17},
-{"fr": "sortir du lot", "fa": "متمایز بودن از بقیه", "ex": "Son projet sort du lot.", "exFa": "", "u": "سری ۳", "q": 18},
-{"fr": "un cabinet de recrutement", "fa": "شرکت کاریابی", "ex": "Le cabinet de recrutement m'a appelé.", "exFa": "", "u": "سری ۳", "q": 18},
-{"fr": "un entretien", "fa": "مصاحبه", "ex": "J'ai un entretien d'embauche lundi.", "exFa": "", "u": "سری ۳", "q": 18},
-{"fr": "au préalable", "fa": "از قبل", "ex": "Il faut réserver au préalable.", "exFa": "", "u": "سری ۳", "q": 18},
-{"fr": "se démarquer", "fa": "متمایز شدن", "ex": "Elle se démarque par sa créativité.", "exFa": "", "u": "سری ۳", "q": 18},
-{"fr": "le savoir-être", "fa": "مهارت‌های رفتاری", "ex": "Le savoir-être est important au travail.", "exFa": "", "u": "سری ۳", "q": 18},
-{"fr": "puiser dans", "fa": "برداشت کردن از", "ex": "On peut puiser dans nos économies.", "exFa": "", "u": "سری ۳", "q": 18},
-{"fr": "d'égal à égal", "fa": "برابر، هم‌سطح", "ex": "Ils discutent d'égal à égal.", "exFa": "", "u": "سری ۳", "q": 18},
-{"fr": "un avis", "fa": "نظر، نقد", "ex": "J'ai lu les avis sur ce restaurant.", "exFa": "", "u": "سری ۳", "q": 19},
-{"fr": "l'hébergement", "fa": "محل اقامت", "ex": "L'hébergement est compris dans le prix.", "exFa": "", "u": "سری ۳", "q": 19},
-{"fr": "la restauration", "fa": "تهیه غذا", "ex": "La restauration est excellente.", "exFa": "", "u": "سری ۳", "q": 19},
-{"fr": "la natation", "fa": "شنا", "ex": "Je fais de la natation le mercredi.", "exFa": "", "u": "سری ۳", "q": 19},
-{"fr": "faire du cheval", "fa": "اسب‌سواری کردن", "ex": "Ma fille fait du cheval.", "exFa": "", "u": "سری ۳", "q": 19},
-{"fr": "pratiquer un sport", "fa": "ورزش کردن", "ex": "Il pratique le tennis.", "exFa": "", "u": "سری ۳", "q": 19},
-{"fr": "le piment", "fa": "فلفل تند", "ex": "Ce plat est trop pimenté.", "exFa": "", "u": "سری ۳", "q": 20},
-{"fr": "emblématique", "fa": "نمادین", "ex": "La tour Eiffel est emblématique de Paris.", "exFa": "", "u": "سری ۳", "q": 20},
-{"fr": "faillir + inf.", "fa": "نزدیک بود که", "ex": "J'ai failli tomber.", "exFa": "نزدیک بود بیفتم.", "u": "سری ۳", "q": 20},
-{"fr": "banal", "fa": "معمولی، پیش‌پاافتاده", "ex": "C'est une histoire banale.", "exFa": "", "u": "سری ۳", "q": 20},
-{"fr": "dit (d'Espelette)", "fa": "به اصطلاح، موسوم به", "ex": "Le piment dit « d'Espelette » venait d'ailleurs.", "exFa": "", "u": "سری ۳", "q": 20},
-{"fr": "piquant", "fa": "تند، سوزان", "ex": "Cette sauce est très piquante.", "exFa": "", "u": "سری ۳", "q": 20},
-{"fr": "se faire voler", "fa": "از کسی دزدیده شدن", "ex": "Il s'est fait voler son vélo.", "exFa": "", "u": "سری ۳", "q": 20},
-{"fr": "le plagiat", "fa": "سرقت (ادبی/تجاری)، تقلید", "ex": "Ce livre est un plagiat.", "exFa": "", "u": "سری ۳", "q": 20},
-{"fr": "une imitation", "fa": "تقلبی، تقلید", "ex": "Ce sac n'est pas un vrai, c'est une imitation.", "exFa": "", "u": "سری ۳", "q": 20},
-{"fr": "lutter contre", "fa": "مبارزه کردن با", "ex": "La ville lutte contre la pollution.", "exFa": "", "u": "سری ۳", "q": 20},
-{"fr": "accroître", "fa": "افزایش دادن", "ex": "L'entreprise veut accroître ses ventes.", "exFa": "", "u": "سری ۳", "q": 20}
+{"fr": "faire ses devoirs", "fa": "تکلیف انجام دادن", "ex": "Je fais mes devoirs après l'école.", "exFa": "بعد از مدرسه تکالیفم را انجام می‌دهم.", "u": "آزمون ۱", "q": 1},
+{"fr": "chez + اسم شخص", "fa": "خانه‌ی کسی", "ex": "Je dîne chez Marie ce soir.", "exFa": "امشب خانه‌ی ماری شام می‌خورم.", "u": "آزمون ۱", "q": 1},
+{"fr": "rentrer", "fa": "برگشتن به خانه", "ex": "Je rentre à 18 heures.", "exFa": "ساعت ۶ برمی‌گردم خانه.", "u": "آزمون ۱", "q": 1},
+{"fr": "Bises / à ce soir", "fa": "بوس / تا امشب (پایان پیام دوستانه)", "ex": "Bises et à ce soir !", "exFa": "", "u": "آزمون ۱", "q": 1},
+{"fr": "l'accueil", "fa": "پذیرش، میز اطلاعات", "ex": "Demandez à l'accueil.", "exFa": "از پذیرش بپرسید.", "u": "آزمون ۱", "q": 2},
+{"fr": "fermé(e)", "fa": "بسته", "ex": "La banque est fermée le dimanche.", "exFa": "بانک یکشنبه‌ها بسته است.", "u": "آزمون ۱", "q": 2},
+{"fr": "toute la journée", "fa": "تمام روز", "ex": "Il pleut toute la journée.", "exFa": "تمام روز باران می‌بارد.", "u": "آزمون ۱", "q": 2},
+{"fr": "une affiche", "fa": "پوستر، اطلاعیه", "ex": "Je lis l'affiche sur le mur.", "exFa": "اطلاعیه روی دیوار را می‌خوانم.", "u": "آزمون ۱", "q": 2},
+{"fr": "servir à", "fa": "به کار رفتن برای", "ex": "Ce stylo sert à écrire.", "exFa": "این خودکار برای نوشتن است.", "u": "آزمون ۱", "q": 2},
+{"fr": "C'est d'accord", "fa": "قبول، باشه", "ex": "On se voit demain ? — C'est d'accord !", "exFa": "", "u": "آزمون ۱", "q": 3},
+{"fr": "RV (rendez-vous)", "fa": "قرار", "ex": "J'ai RV chez le médecin.", "exFa": "پیش دکتر وقت دارم.", "u": "آزمون ۱", "q": 3},
+{"fr": "les copines", "fa": "دوستان (دختر، خودمانی)", "ex": "Je sors avec les copines.", "exFa": "با دوستانم بیرون می‌روم.", "u": "آزمون ۱", "q": 3},
+{"fr": "déjeuner", "fa": "ناهار (خوردن)", "ex": "On déjeune à midi.", "exFa": "ظهر ناهار می‌خوریم.", "u": "آزمون ۱", "q": 3},
+{"fr": "Bisous", "fa": "بوس (پایان پیام صمیمی)", "ex": "À demain, bisous !", "exFa": "", "u": "آزمون ۱", "q": 3},
+{"fr": "la clientèle", "fa": "مشتریان", "ex": "Le magasin a une clientèle fidèle.", "exFa": "مغازه مشتریان وفاداری دارد.", "u": "آزمون ۱", "q": 4},
+{"fr": "actuellement", "fa": "در حال حاضر (نه «در واقع»!)", "ex": "Je suis actuellement à Paris.", "exFa": "الان در پاریس هستم.", "u": "آزمون ۱", "q": 4},
+{"fr": "jusqu'au", "fa": "تا (تاریخ)", "ex": "Le musée est fermé jusqu'au 5 mai.", "exFa": "", "u": "آزمون ۱", "q": 4},
+{"fr": "à partir du", "fa": "از … به بعد", "ex": "Les cours commencent à partir du 2.", "exFa": "", "u": "آزمون ۱", "q": 4},
+{"fr": "les horaires", "fa": "ساعات کاری", "ex": "Quels sont les horaires de la poste ?", "exFa": "", "u": "آزمون ۱", "q": 4},
+{"fr": "déménager", "fa": "اسباب‌کشی کردن", "ex": "Nous déménageons à Lyon.", "exFa": "", "u": "آزمون ۱", "q": 4},
+{"fr": "le propriétaire", "fa": "مالک", "ex": "Le propriétaire de l'appartement est gentil.", "exFa": "", "u": "آزمون ۱", "q": 4},
+{"fr": "rencontrer", "fa": "آشنا شدن، ملاقات کردن", "ex": "J'ai rencontré Paul à l'université.", "exFa": "با پل در دانشگاه آشنا شدم.", "u": "آزمون ۱", "q": 5},
+{"fr": "content(e) de + inf.", "fa": "خوشحال از", "ex": "Je suis contente de te voir.", "exFa": "خوشحالم که می‌بینمت.", "u": "آزمون ۱", "q": 5},
+{"fr": "X me manque", "fa": "دلم برای X تنگ است", "ex": "Ma famille me manque.", "exFa": "دلم برای خانواده‌ام تنگ شده.", "u": "آزمون ۱", "q": 5},
+{"fr": "suivre une formation", "fa": "دوره آموزشی گذراندن", "ex": "Je suis une formation en informatique.", "exFa": "", "u": "آزمون ۱", "q": 5},
+{"fr": "ma langue", "fa": "زبان (مادری) من", "ex": "Je parle ma langue avec ma mère.", "exFa": "", "u": "آزمون ۱", "q": 5},
+{"fr": "prévoir (prévu)", "fa": "برنامه‌ریزی کردن", "ex": "Nous avons prévu un voyage en mai.", "exFa": "", "u": "آزمون ۱", "q": 6},
+{"fr": "des réparations", "fa": "تعمیرات", "ex": "La voiture a besoin de réparations.", "exFa": "", "u": "آزمون ۱", "q": 6},
+{"fr": "des travaux", "fa": "کارهای ساختمانی، تعمیرات", "ex": "Il y a des travaux dans la rue.", "exFa": "در خیابان کار ساختمانی است.", "u": "آزمون ۱", "q": 6},
+{"fr": "Veuillez nous excuser", "fa": "لطفاً ما را ببخشید (رسمی)", "ex": "Veuillez nous excuser pour le retard.", "exFa": "", "u": "آزمون ۱", "q": 6},
+{"fr": "le bruit", "fa": "سر و صدا", "ex": "Il y a trop de bruit ici.", "exFa": "", "u": "آزمون ۱", "q": 6},
+{"fr": "les voisins", "fa": "همسایه‌ها", "ex": "Mes voisins sont sympathiques.", "exFa": "", "u": "آزمون ۱", "q": 6},
+{"fr": "quitter", "fa": "ترک کردن", "ex": "J'ai quitté Paris l'année dernière.", "exFa": "", "u": "آزمون ۱", "q": 7},
+{"fr": "s'installer", "fa": "ساکن شدن، جا افتادن", "ex": "Nous nous sommes installés à Nice.", "exFa": "در نیس ساکن شدیم.", "u": "آزمون ۱", "q": 7},
+{"fr": "chez nous", "fa": "خانه خودمان", "ex": "On est bien chez nous !", "exFa": "", "u": "آزمون ۱", "q": 7},
+{"fr": "fêter", "fa": "جشن گرفتن", "ex": "On fête son anniversaire samedi.", "exFa": "", "u": "آزمون ۱", "q": 7},
+{"fr": "le logement", "fa": "مسکن، خانه", "ex": "Il cherche un logement près de la gare.", "exFa": "", "u": "آزمون ۱", "q": 7},
+{"fr": "la retraite", "fa": "بازنشستگی", "ex": "Mon père prend sa retraite en juin.", "exFa": "", "u": "آزمون ۱", "q": 7},
+{"fr": "un poste (libre)", "fa": "جای خالی شغلی", "ex": "Il y a un poste libre au service clients.", "exFa": "", "u": "آزمون ۱", "q": 8},
+{"fr": "une association", "fa": "انجمن، مؤسسه غیرانتفاعی", "ex": "Elle travaille dans une association d'aide aux enfants.", "exFa": "", "u": "آزمون ۱", "q": 8},
+{"fr": "publier une annonce", "fa": "آگهی منتشر کردن", "ex": "J'ai publié une annonce pour vendre mon vélo.", "exFa": "", "u": "آزمون ۱", "q": 8},
+{"fr": "le salaire", "fa": "حقوق", "ex": "Le salaire est de 2000 euros.", "exFa": "", "u": "آزمون ۱", "q": 8},
+{"fr": "les coordonnées", "fa": "مشخصات تماس", "ex": "Laissez vos coordonnées, nous vous rappelons.", "exFa": "", "u": "آزمون ۱", "q": 8},
+{"fr": "un emploi", "fa": "شغل", "ex": "Il cherche un emploi à Lyon.", "exFa": "", "u": "آزمون ۱", "q": 8},
+{"fr": "une demande de remboursement", "fa": "درخواست بازپرداخت هزینه", "ex": "J'ai fait une demande de remboursement pour mon billet.", "exFa": "", "u": "آزمون ۱", "q": 9},
+{"fr": "le ticket de carte bancaire", "fa": "رسید کارت بانکی", "ex": "Gardez le ticket de carte bancaire.", "exFa": "", "u": "آزمون ۱", "q": 9},
+{"fr": "une attestation", "fa": "گواهی، تأییدیه", "ex": "Mon employeur m'a donné une attestation de travail.", "exFa": "", "u": "آزمون ۱", "q": 9},
+{"fr": "l'employeur", "fa": "کارفرما", "ex": "Mon employeur est très flexible.", "exFa": "", "u": "آزمون ۱", "q": 9},
+{"fr": "fournir", "fa": "ارائه دادن، تهیه کردن", "ex": "Vous devez fournir une photo.", "exFa": "", "u": "آزمون ۱", "q": 9},
+{"fr": "un titre de transport", "fa": "بلیت (حمل‌ونقل)", "ex": "Achetez votre titre de transport avant de monter.", "exFa": "", "u": "آزمون ۱", "q": 9},
+{"fr": "une recette", "fa": "دستور پخت، غذا", "ex": "C'est une recette de ma grand-mère.", "exFa": "", "u": "آزمون ۱", "q": 10},
+{"fr": "régional(e)", "fa": "محلی، منطقه‌ای", "ex": "J'aime la cuisine régionale.", "exFa": "", "u": "آزمون ۱", "q": 10},
+{"fr": "varié(e)", "fa": "متنوع", "ex": "Le menu est très varié.", "exFa": "", "u": "آزمون ۱", "q": 10},
+{"fr": "au tarif normal", "fa": "با قیمت معمولی", "ex": "Le billet est au tarif normal.", "exFa": "", "u": "آزمون ۱", "q": 10},
+{"fr": "à emporter", "fa": "بیرون‌بر", "ex": "Une pizza à emporter, s'il vous plaît.", "exFa": "", "u": "آزمون ۱", "q": 10},
+{"fr": "bon marché", "fa": "ارزان", "ex": "Ce restaurant est bon marché.", "exFa": "", "u": "آزمون ۱", "q": 10},
+{"fr": "faire connaître", "fa": "شناساندن، معرفی کردن", "ex": "Je veux faire connaître mon restaurant.", "exFa": "", "u": "آزمون ۱", "q": 11},
+{"fr": "une entreprise", "fa": "شرکت", "ex": "Elle a créé son entreprise en 2020.", "exFa": "", "u": "آزمون ۱", "q": 11},
+{"fr": "mettre une annonce", "fa": "آگهی گذاشتن", "ex": "J'ai mis une annonce sur Internet.", "exFa": "", "u": "آزمون ۱", "q": 11},
+{"fr": "une publicité", "fa": "تبلیغ", "ex": "Il y a trop de publicité à la télé.", "exFa": "", "u": "آزمون ۱", "q": 11},
+{"fr": "à faible coût", "fa": "کم‌هزینه", "ex": "On cherche un hôtel à faible coût.", "exFa": "", "u": "آزمون ۱", "q": 11},
+{"fr": "récolter / collecter des fonds", "fa": "جمع کردن پول", "ex": "L'école a récolté 500 euros pour le voyage.", "exFa": "", "u": "آزمون ۱", "q": 12},
+{"fr": "financer", "fa": "تأمین مالی کردن", "ex": "La ville finance ce projet.", "exFa": "", "u": "آزمون ۱", "q": 12},
+{"fr": "le déménagement", "fa": "اسباب‌کشی", "ex": "Le déménagement est prévu en juillet.", "exFa": "", "u": "آزمون ۱", "q": 12},
+{"fr": "inespéré", "fa": "فراتر از انتظار", "ex": "C'est un succès inespéré !", "exFa": "", "u": "آزمون ۱", "q": 12},
+{"fr": "s'agrandir", "fa": "بزرگ‌تر شدن", "ex": "Notre famille s'agrandit : un bébé arrive !", "exFa": "", "u": "آزمون ۱", "q": 12},
+{"fr": "un local", "fa": "محل، فضای تجاری", "ex": "Le magasin cherche un nouveau local.", "exFa": "", "u": "آزمون ۱", "q": 12},
+{"fr": "vaste", "fa": "وسیع، بزرگ", "ex": "La maison a un vaste jardin.", "exFa": "", "u": "آزمون ۱", "q": 12},
+{"fr": "le mobilier", "fa": "مبلمان", "ex": "Le mobilier du bureau est neuf.", "exFa": "", "u": "آزمون ۱", "q": 12},
+{"fr": "l'imprimante", "fa": "چاپگر", "ex": "L'imprimante n'a plus de papier.", "exFa": "", "u": "آزمون ۱", "q": 13},
+{"fr": "fonctionner", "fa": "کار کردن (دستگاه)", "ex": "Mon téléphone ne fonctionne pas.", "exFa": "", "u": "آزمون ۱", "q": 13},
+{"fr": "une consultation", "fa": "ویزیت پزشک", "ex": "Le docteur a dix consultations aujourd'hui.", "exFa": "", "u": "آزمون ۱", "q": 13},
+{"fr": "commander", "fa": "سفارش دادن", "ex": "J'ai commandé un livre sur Internet.", "exFa": "", "u": "آزمون ۱", "q": 13},
+{"fr": "l'encre", "fa": "جوهر", "ex": "Il n'y a plus d'encre noire.", "exFa": "", "u": "آزمون ۱", "q": 13},
+{"fr": "le matériel", "fa": "لوازم، تجهیزات", "ex": "On a besoin de matériel de bureau.", "exFa": "", "u": "آزمون ۱", "q": 13},
+{"fr": "un réparateur", "fa": "تعمیرکار", "ex": "J'appelle un réparateur pour la machine.", "exFa": "", "u": "آزمون ۱", "q": 13},
+{"fr": "laisser sans nouvelles", "fa": "بی‌خبر گذاشتن", "ex": "Désolé de t'avoir laissé sans nouvelles.", "exFa": "", "u": "آزمون ۱", "q": 14},
+{"fr": "se dérouler", "fa": "برگزار شدن، پیش رفتن", "ex": "La réunion s'est bien déroulée.", "exFa": "", "u": "آزمون ۱", "q": 14},
+{"fr": "supplémentaire", "fa": "اضافی", "ex": "J'ai payé une nuit supplémentaire.", "exFa": "", "u": "آزمون ۱", "q": 14},
+{"fr": "à cause de", "fa": "به خاطرِ (علت منفی)", "ex": "Le train est en retard à cause de la neige.", "exFa": "", "u": "آزمون ۱", "q": 14},
+{"fr": "annuler", "fa": "لغو کردن", "ex": "Le concert est annulé.", "exFa": "", "u": "آزمون ۱", "q": 14},
+{"fr": "se rendre à", "fa": "رفتن به", "ex": "Je me rends à Lyon demain.", "exFa": "", "u": "آزمون ۱", "q": 14},
+{"fr": "régler les frais", "fa": "پرداخت هزینه‌ها", "ex": "Il faut régler les frais avant lundi.", "exFa": "", "u": "آزمون ۱", "q": 14},
+{"fr": "co-fondateur", "fa": "هم‌بنیان‌گذار", "ex": "Il est le co-fondateur de cette start-up.", "exFa": "", "u": "آزمون ۱", "q": 15},
+{"fr": "la faune et la flore", "fa": "جانوران و گیاهان", "ex": "La faune et la flore de cette île sont riches.", "exFa": "", "u": "آزمون ۱", "q": 15},
+{"fr": "une randonnée", "fa": "پیاده‌روی در طبیعت", "ex": "On fait une randonnée en montagne.", "exFa": "", "u": "آزمون ۱", "q": 15},
+{"fr": "un accompagnateur", "fa": "راهنما، همراه", "ex": "L'accompagnateur explique l'histoire du lieu.", "exFa": "", "u": "آزمون ۱", "q": 15},
+{"fr": "faire partager", "fa": "به اشتراک گذاشتن", "ex": "Il aime faire partager sa passion.", "exFa": "", "u": "آزمون ۱", "q": 15},
+{"fr": "la condition physique", "fa": "آمادگی جسمانی", "ex": "Ce sport demande une bonne condition physique.", "exFa": "", "u": "آزمون ۱", "q": 15},
+{"fr": "une pointe de", "fa": "کمی، ذره‌ای", "ex": "Ajoutez une pointe de sel.", "exFa": "", "u": "آزمون ۱", "q": 15},
+{"fr": "la particularité", "fa": "ویژگی خاص", "ex": "La particularité de ce plat, c'est le citron.", "exFa": "", "u": "آزمون ۱", "q": 15},
+{"fr": "un garde-chasse", "fa": "محیط‌بان", "ex": "Le garde-chasse surveille la forêt.", "exFa": "", "u": "آزمون ۱", "q": 16},
+{"fr": "la capture", "fa": "گرفتن (حیوان)", "ex": "La capture du chat a été difficile.", "exFa": "", "u": "آزمون ۱", "q": 16},
+{"fr": "expatrier / déplacer", "fa": "منتقل کردن به جای دیگر", "ex": "On a déplacé les oiseaux vers une réserve.", "exFa": "", "u": "آزمون ۱", "q": 16},
+{"fr": "dévaster", "fa": "ویران کردن", "ex": "La tempête a dévasté la région.", "exFa": "", "u": "آزمون ۱", "q": 16},
+{"fr": "un incendie", "fa": "آتش‌سوزی", "ex": "Un incendie a détruit la forêt.", "exFa": "", "u": "آزمون ۱", "q": 16},
+{"fr": "se refaire une santé", "fa": "سلامتی را بازیافتن", "ex": "Il part à la mer pour se refaire une santé.", "exFa": "", "u": "آزمون ۱", "q": 16},
+{"fr": "les riverains", "fa": "ساکنان اطراف", "ex": "Les riverains se plaignent du bruit.", "exFa": "", "u": "آزمون ۱", "q": 16},
+{"fr": "attraper", "fa": "گرفتن", "ex": "Le chat a attrapé une souris.", "exFa": "", "u": "آزمون ۱", "q": 16},
+{"fr": "un avantage / un défaut", "fa": "مزیت / عیب", "ex": "Le défaut de cet appartement, c'est le bruit.", "exFa": "", "u": "آزمون ۱", "q": 17},
+{"fr": "effectuer ses études", "fa": "تحصیل کردن", "ex": "Elle a effectué ses études à Genève.", "exFa": "", "u": "آزمون ۱", "q": 17},
+{"fr": "dispenser (une formation)", "fa": "ارائه دادن (آموزش)", "ex": "Ce centre dispense des cours de langue.", "exFa": "", "u": "آزمون ۱", "q": 17},
+{"fr": "une filière", "fa": "رشته تحصیلی", "ex": "Il a choisi la filière scientifique.", "exFa": "", "u": "آزمون ۱", "q": 17},
+{"fr": "l'ouverture internationale", "fa": "ارتباط بین‌المللی", "ex": "Cette ville a une grande ouverture internationale.", "exFa": "", "u": "آزمون ۱", "q": 17},
+{"fr": "même si", "fa": "حتی اگر، با اینکه", "ex": "J'y vais même s'il pleut.", "exFa": "", "u": "آزمون ۱", "q": 17},
+{"fr": "en voie de disparition", "fa": "در حال نابودی", "ex": "Ce métier est en voie de disparition.", "exFa": "", "u": "آزمون ۱", "q": 18},
+{"fr": "se tromper", "fa": "اشتباه کردن", "ex": "Je me suis trompé de numéro.", "exFa": "", "u": "آزمون ۱", "q": 18},
+{"fr": "recherché(e)", "fa": "پرطرفدار، مورد تقاضا", "ex": "Les infirmiers sont très recherchés.", "exFa": "", "u": "آزمون ۱", "q": 18},
+{"fr": "au profit de", "fa": "به نفعِ، به جای", "ex": "On a fermé l'usine au profit d'un parc.", "exFa": "", "u": "آزمون ۱", "q": 18},
+{"fr": "toutefois / malgré", "fa": "با این حال / با وجودِ", "ex": "Malgré la pluie, on est sortis.", "exFa": "", "u": "آزمون ۱", "q": 18},
+{"fr": "la reconnaissance", "fa": "قدردانی، به رسمیت شناختن", "ex": "Il manque de reconnaissance au travail.", "exFa": "", "u": "آزمون ۱", "q": 18},
+{"fr": "valorisé(e)", "fa": "ارزشمند دانسته‌شده", "ex": "Ce travail est peu valorisé.", "exFa": "", "u": "آزمون ۱", "q": 18},
+{"fr": "un inconvénient", "fa": "عیب", "ex": "Le seul inconvénient, c'est le prix.", "exFa": "", "u": "آزمون ۱", "q": 18},
+{"fr": "le palmarès", "fa": "رده‌بندی، جدول برترین‌ها", "ex": "Ce film est en tête du palmarès.", "exFa": "", "u": "آزمون ۱", "q": 19},
+{"fr": "quasi obligatoire", "fa": "تقریباً اجباری", "ex": "L'anglais est quasi obligatoire dans ce métier.", "exFa": "", "u": "آزمون ۱", "q": 19},
+{"fr": "faire face à", "fa": "روبه‌رو شدن با", "ex": "L'entreprise doit faire face à la crise.", "exFa": "", "u": "آزمون ۱", "q": 19},
+{"fr": "la progression", "fa": "پیشرفت، رشد", "ex": "La progression du chômage inquiète.", "exFa": "", "u": "آزمون ۱", "q": 19},
+{"fr": "la montée en puissance", "fa": "قدرت گرفتن", "ex": "On voit la montée en puissance de l'Asie.", "exFa": "", "u": "آزمون ۱", "q": 19},
+{"fr": "un pays émergent", "fa": "کشور نوظهور", "ex": "Le Brésil est un pays émergent.", "exFa": "", "u": "آزمون ۱", "q": 19},
+{"fr": "dominant(e)", "fa": "مسلط، غالب", "ex": "C'est l'équipe dominante cette année.", "exFa": "", "u": "آزمون ۱", "q": 19},
+{"fr": "faire appel à", "fa": "کمک گرفتن از، استخدام کردن", "ex": "Nous faisons appel à un plombier.", "exFa": "", "u": "آزمون ۱", "q": 20},
+{"fr": "une attente", "fa": "انتظار (توقع)", "ex": "Je n'ai pas d'attentes particulières.", "exFa": "", "u": "آزمون ۱", "q": 20},
+{"fr": "vis-à-vis de", "fa": "در مورد، نسبت به", "ex": "Il est honnête vis-à-vis de ses clients.", "exFa": "", "u": "آزمون ۱", "q": 20},
+{"fr": "le comportement", "fa": "رفتار", "ex": "Son comportement en classe est parfait.", "exFa": "", "u": "آزمون ۱", "q": 20},
+{"fr": "saisonnier", "fa": "فصلی", "ex": "Il cherche un travail saisonnier à la plage.", "exFa": "", "u": "آزمون ۱", "q": 20},
+{"fr": "décrocher un job", "fa": "(به زحمت) کاری به دست آوردن", "ex": "Elle a décroché un job dans un café.", "exFa": "", "u": "آزمون ۱", "q": 20},
+{"fr": "avoir tout intérêt à", "fa": "به نفع کسی بودن که", "ex": "Tu as tout intérêt à partir tôt.", "exFa": "", "u": "آزمون ۱", "q": 20},
+{"fr": "démontrer / faire la preuve de", "fa": "نشان دادن، ثابت کردن", "ex": "Il a fait la preuve de son courage.", "exFa": "", "u": "آزمون ۱", "q": 20},
+{"fr": "Il est … heures", "fa": "ساعت … است", "ex": "Il est 8 heures, je pars.", "exFa": "ساعت ۸ است، می‌روم.", "u": "آزمون ۲", "q": 1},
+{"fr": "rentrer à la maison", "fa": "به خانه برگشتن", "ex": "Je rentre à la maison après le travail.", "exFa": "", "u": "آزمون ۲", "q": 1},
+{"fr": "arriver", "fa": "رسیدن", "ex": "Le bus arrive à 9 heures.", "exFa": "اتوبوس ساعت ۹ می‌رسد.", "u": "آزمون ۲", "q": 1},
+{"fr": "plus tard", "fa": "دیرتر، بعداً", "ex": "On parle plus tard ?", "exFa": "بعداً حرف بزنیم؟", "u": "آزمون ۲", "q": 1},
+{"fr": "Est-ce que tu veux … ?", "fa": "می‌خواهی …؟", "ex": "Est-ce que tu veux un café ?", "exFa": "", "u": "آزمون ۲", "q": 2},
+{"fr": "se retrouver", "fa": "همدیگر را دیدن (در جای مشخص)", "ex": "On se retrouve devant la gare ?", "exFa": "جلوی ایستگاه همدیگر را ببینیم؟", "u": "آزمون ۲", "q": 2},
+{"fr": "l'entrée", "fa": "ورودی", "ex": "Je t'attends à l'entrée.", "exFa": "", "u": "آزمون ۲", "q": 2},
+{"fr": "un quart d'heure", "fa": "یک ربع ساعت", "ex": "Le film commence dans un quart d'heure.", "exFa": "", "u": "آزمون ۲", "q": 2},
+{"fr": "À tout de suite !", "fa": "تا چند دقیقه دیگر!", "ex": "J'arrive, à tout de suite !", "exFa": "", "u": "آزمون ۲", "q": 2},
+{"fr": "proposer", "fa": "پیشنهاد دادن", "ex": "Je te propose un café.", "exFa": "", "u": "آزمون ۲", "q": 2},
+{"fr": "donner accès à", "fa": "اجازه ورود دادن به", "ex": "Ce badge donne accès au bureau.", "exFa": "", "u": "آزمون ۲", "q": 3},
+{"fr": "seulement", "fa": "فقط", "ex": "Le billet coûte seulement 5 euros.", "exFa": "", "u": "آزمون ۲", "q": 3},
+{"fr": "valable", "fa": "معتبر", "ex": "Ce ticket est valable une semaine.", "exFa": "این بلیت یک هفته اعتبار دارد.", "u": "آزمون ۲", "q": 3},
+{"fr": "minuit", "fa": "نیمه‌شب", "ex": "Le magasin ferme à minuit.", "exFa": "", "u": "آزمون ۲", "q": 3},
+{"fr": "du … au …", "fa": "از … تا …", "ex": "Je suis en vacances du 3 au 10 mai.", "exFa": "", "u": "آزمون ۲", "q": 3},
+{"fr": "Objet", "fa": "موضوع (ایمیل)", "ex": "Objet : réunion de lundi", "exFa": "", "u": "آزمون ۲", "q": 4},
+{"fr": "toujours", "fa": "هنوز (در این جمله)", "ex": "Tu habites toujours à Lyon ?", "exFa": "هنوز لیون زندگی می‌کنی؟", "u": "آزمون ۲", "q": 4},
+{"fr": "venir chercher qqn", "fa": "دنبال کسی آمدن", "ex": "Je viens te chercher à l'école.", "exFa": "", "u": "آزمون ۲", "q": 4},
+{"fr": "la gare", "fa": "ایستگاه قطار", "ex": "Le train part de la gare de Lyon.", "exFa": "", "u": "آزمون ۲", "q": 4},
+{"fr": "réserver une place", "fa": "جا رزرو کردن", "ex": "J'ai réservé une place dans le train.", "exFa": "", "u": "آزمون ۲", "q": 4},
+{"fr": "attendre", "fa": "منتظر ماندن", "ex": "Je t'attends devant la gare.", "exFa": "جلوی ایستگاه منتظرت هستم.", "u": "آزمون ۲", "q": 5},
+{"fr": "dans le froid", "fa": "در سرما", "ex": "J'ai attendu le bus dans le froid.", "exFa": "", "u": "آزمون ۲", "q": 5},
+{"fr": "N'oublie pas … !", "fa": "فراموش نکن…!", "ex": "N'oublie pas ton parapluie !", "exFa": "", "u": "آزمون ۲", "q": 5},
+{"fr": "se rencontrer", "fa": "همدیگر را دیدن", "ex": "On se rencontre à quelle heure ?", "exFa": "", "u": "آزمون ۲", "q": 5},
+{"fr": "confirmer / une confirmation", "fa": "تأیید کردن / تأیید", "ex": "Confirmez votre réservation par e-mail.", "exFa": "", "u": "آزمون ۲", "q": 5},
+{"fr": "pour faire suite à", "fa": "در پاسخ به، به دنبالِ", "ex": "Pour faire suite à notre appel, je vous envoie le document.", "exFa": "", "u": "آزمون ۲", "q": 6},
+{"fr": "le courrier", "fa": "نامه", "ex": "J'ai reçu votre courrier hier.", "exFa": "", "u": "آزمون ۲", "q": 6},
+{"fr": "avec grand plaisir", "fa": "با کمال میل", "ex": "Je viendrai avec grand plaisir.", "exFa": "", "u": "آزمون ۲", "q": 6},
+{"fr": "être accompagné de", "fa": "همراه کسی بودن", "ex": "Il est venu accompagné de sa femme.", "exFa": "", "u": "آزمون ۲", "q": 6},
+{"fr": "des renseignements", "fa": "اطلاعات", "ex": "Je voudrais des renseignements sur les horaires.", "exFa": "", "u": "آزمون ۲", "q": 6},
+{"fr": "une réclamation", "fa": "شکایت", "ex": "J'ai fait une réclamation au service client.", "exFa": "", "u": "آزمون ۲", "q": 6},
+{"fr": "un stage", "fa": "دوره کوتاه آموزشی", "ex": "J'ai fait un stage de cuisine.", "exFa": "", "u": "آزمون ۲", "q": 7},
+{"fr": "récupérer", "fa": "پس گرفتن، بازیابی", "ex": "J'ai récupéré mon sac à l'accueil.", "exFa": "", "u": "آزمون ۲", "q": 7},
+{"fr": "le permis de conduire", "fa": "گواهینامه رانندگی", "ex": "Elle a eu son permis de conduire.", "exFa": "", "u": "آزمون ۲", "q": 7},
+{"fr": "prix intéressants", "fa": "قیمت‌های خوب", "ex": "Ce magasin a des prix intéressants.", "exFa": "", "u": "آزمون ۲", "q": 7},
+{"fr": "s'inscrire", "fa": "ثبت‌نام کردن", "ex": "Inscrivez-vous avant lundi.", "exFa": "", "u": "آزمون ۲", "q": 7},
+{"fr": "une notice", "fa": "دفترچه راهنما (استفاده از دستگاه)", "ex": "Lisez la notice avant d'utiliser l'appareil.", "exFa": "", "u": "آزمون ۲", "q": 7},
+{"fr": "une consigne", "fa": "دستورالعمل", "ex": "Respectez les consignes de sécurité.", "exFa": "", "u": "آزمون ۲", "q": 7},
+{"fr": "plein tarif / tarif réduit", "fa": "قیمت کامل / تخفیف‌دار", "ex": "Le tarif réduit est pour les étudiants.", "exFa": "", "u": "آزمون ۲", "q": 8},
+{"fr": "hors", "fa": "به‌جز، خارج از", "ex": "Le prix est de 20 euros, hors boissons.", "exFa": "", "u": "آزمون ۲", "q": 8},
+{"fr": "une exposition temporaire", "fa": "نمایشگاه موقت", "ex": "Il y a une exposition temporaire sur Picasso.", "exFa": "", "u": "آزمون ۲", "q": 8},
+{"fr": "gratuit", "fa": "رایگان", "ex": "L'entrée est gratuite le dimanche.", "exFa": "", "u": "آزمون ۲", "q": 8},
+{"fr": "un demandeur d'emploi", "fa": "جویای کار، بیکار", "ex": "Les demandeurs d'emploi ont une réduction.", "exFa": "", "u": "آزمون ۲", "q": 8},
+{"fr": "un panneau", "fa": "تابلو", "ex": "Le panneau indique la sortie.", "exFa": "", "u": "آزمون ۲", "q": 8},
+{"fr": "tard", "fa": "دیر", "ex": "Je me couche tard le samedi.", "exFa": "", "u": "آزمون ۲", "q": 9},
+{"fr": "donner à manger à", "fa": "غذا دادن به", "ex": "Je donne à manger aux oiseaux.", "exFa": "", "u": "آزمون ۲", "q": 9},
+{"fr": "nourrir", "fa": "غذا دادن", "ex": "Il faut nourrir le chien deux fois par jour.", "exFa": "", "u": "آزمون ۲", "q": 9},
+{"fr": "une boîte", "fa": "قوطی (کنسرو)", "ex": "Ouvre une boîte de thon.", "exFa": "", "u": "آزمون ۲", "q": 9},
+{"fr": "le frigo", "fa": "یخچال", "ex": "Le lait est dans le frigo.", "exFa": "", "u": "آزمون ۲", "q": 9},
+{"fr": "faire des courses", "fa": "خرید کردن", "ex": "Je fais les courses le samedi.", "exFa": "", "u": "آزمون ۲", "q": 9},
+{"fr": "se terminer", "fa": "تمام شدن", "ex": "Le film se termine à 22 h.", "exFa": "", "u": "آزمون ۲", "q": 10},
+{"fr": "fêter ça", "fa": "جشن گرفتنِ این", "ex": "Tu as ton diplôme ? Il faut fêter ça !", "exFa": "", "u": "آزمون ۲", "q": 10},
+{"fr": "ramener en voiture", "fa": "با ماشین رساندن", "ex": "Je peux te ramener en voiture.", "exFa": "", "u": "آزمون ۲", "q": 10},
+{"fr": "l'emménagement", "fa": "نقل مکان به خانه جدید", "ex": "L'emménagement est prévu samedi.", "exFa": "", "u": "آزمون ۲", "q": 10},
+{"fr": "un anniversaire", "fa": "تولد", "ex": "Bon anniversaire !", "exFa": "", "u": "آزمون ۲", "q": 10},
+{"fr": "avoir l'honneur de", "fa": "افتخار داشتن (نامه رسمی)", "ex": "J'ai l'honneur de vous présenter ma candidature.", "exFa": "", "u": "آزمون ۲", "q": 11},
+{"fr": "la naissance", "fa": "تولد (به دنیا آمدن)", "ex": "Ils annoncent la naissance de leur fille.", "exFa": "", "u": "آزمون ۲", "q": 11},
+{"fr": "aussi (اول جمله)", "fa": "بنابراین", "ex": "Il pleut. Aussi, nous restons à la maison.", "exFa": "", "u": "آزمون ۲", "q": 11},
+{"fr": "je souhaiterais", "fa": "مایلم (مؤدبانه)", "ex": "Je souhaiterais parler au directeur.", "exFa": "", "u": "آزمون ۲", "q": 11},
+{"fr": "bénéficier de", "fa": "استفاده کردن از، برخوردار شدن", "ex": "Les étudiants bénéficient d'une réduction.", "exFa": "", "u": "آزمون ۲", "q": 11},
+{"fr": "des jours de congé", "fa": "روزهای مرخصی", "ex": "J'ai pris trois jours de congé.", "exFa": "", "u": "آزمون ۲", "q": 11},
+{"fr": "conformément à", "fa": "طبقِ", "ex": "Conformément à la loi, le magasin ferme le dimanche.", "exFa": "", "u": "آزمون ۲", "q": 11},
+{"fr": "le portefeuille", "fa": "کیف پول (اینجا: بودجه)", "ex": "J'ai perdu mon portefeuille.", "exFa": "", "u": "آزمون ۲", "q": 12},
+{"fr": "en baisse de", "fa": "با کاهشِ", "ex": "Les prix sont en baisse de 5 %.", "exFa": "", "u": "آزمون ۲", "q": 12},
+{"fr": "à temps plein", "fa": "تمام‌وقت", "ex": "Elle travaille à temps plein.", "exFa": "", "u": "آزمون ۲", "q": 12},
+{"fr": "estimer", "fa": "فکر کردن، برآورد کردن", "ex": "J'estime que c'est trop cher.", "exFa": "", "u": "آزمون ۲", "q": 12},
+{"fr": "hors de portée", "fa": "دور از دسترس", "ex": "Ce voyage est hors de portée pour nous.", "exFa": "", "u": "آزمون ۲", "q": 12},
+{"fr": "la majorité / la moitié", "fa": "اکثریت / نصف", "ex": "La majorité des élèves a réussi.", "exFa": "", "u": "آزمون ۲", "q": 12},
+{"fr": "une enquête", "fa": "نظرسنجی، تحقیق", "ex": "Une enquête montre que les jeunes lisent moins.", "exFa": "", "u": "آزمون ۲", "q": 12},
+{"fr": "un établissement", "fa": "مؤسسه (مدرسه، دانشگاه، هتل)", "ex": "C'est un établissement privé.", "exFa": "", "u": "آزمون ۲", "q": 13},
+{"fr": "un dossier d'inscription", "fa": "پرونده ثبت‌نام", "ex": "Envoyez votre dossier d'inscription avant le 1er mars.", "exFa": "", "u": "آزمون ۲", "q": 13},
+{"fr": "faire parvenir", "fa": "ارسال کردن (رسمی)", "ex": "Nous vous ferons parvenir votre carte.", "exFa": "", "u": "آزمون ۲", "q": 13},
+{"fr": "s'adresser à", "fa": "مراجعه کردن به", "ex": "Adressez-vous à l'accueil.", "exFa": "", "u": "آزمون ۲", "q": 13},
+{"fr": "la suite donnée à", "fa": "نتیجه / پیگیری انجام‌شده برای", "ex": "Quelle suite a été donnée à ma demande ?", "exFa": "", "u": "آزمون ۲", "q": 13},
+{"fr": "le recrutement", "fa": "استخدام", "ex": "Le recrutement commence en juin.", "exFa": "", "u": "آزمون ۲", "q": 13},
+{"fr": "réunir", "fa": "جمع کردن", "ex": "Le livre réunit des recettes du monde entier.", "exFa": "", "u": "آزمون ۲", "q": 14},
+{"fr": "les actualités", "fa": "اخبار", "ex": "Je regarde les actualités à 20 h.", "exFa": "", "u": "آزمون ۲", "q": 14},
+{"fr": "comique / drôle", "fa": "خنده‌دار", "ex": "Ce film est très drôle.", "exFa": "", "u": "آزمون ۲", "q": 14},
+{"fr": "un cambrioleur", "fa": "دزد (خانه)", "ex": "Le cambrioleur est entré par la fenêtre.", "exFa": "", "u": "آزمون ۲", "q": 14},
+{"fr": "insolite", "fa": "عجیب، غیرعادی", "ex": "C'est une histoire insolite.", "exFa": "", "u": "آزمون ۲", "q": 14},
+{"fr": "tiré de", "fa": "گرفته‌شده از", "ex": "Ce film est tiré d'un roman.", "exFa": "", "u": "آزمون ۲", "q": 14},
+{"fr": "la vie quotidienne", "fa": "زندگی روزمره", "ex": "Le stress fait partie de la vie quotidienne.", "exFa": "", "u": "آزمون ۲", "q": 14},
+{"fr": "un salon", "fa": "نمایشگاه، همایش", "ex": "Je vais au salon du livre.", "exFa": "", "u": "آزمون ۲", "q": 15},
+{"fr": "diplômé(e) en", "fa": "فارغ‌التحصیل رشتهِ", "ex": "Elle est diplômée en droit.", "exFa": "", "u": "آزمون ۲", "q": 15},
+{"fr": "dynamique", "fa": "پرانرژی", "ex": "Nous cherchons une personne dynamique.", "exFa": "", "u": "آزمون ۲", "q": 15},
+{"fr": "se munir de", "fa": "با خود آوردن", "ex": "Munissez-vous d'une pièce d'identité.", "exFa": "", "u": "آزمون ۲", "q": 15},
+{"fr": "un CV", "fa": "رزومه", "ex": "J'envoie mon CV à l'entreprise.", "exFa": "", "u": "آزمون ۲", "q": 15},
+{"fr": "le but", "fa": "هدف", "ex": "Quel est le but de ce voyage ?", "exFa": "", "u": "آزمون ۲", "q": 15},
+{"fr": "une collecte de sang", "fa": "خون‌گیری، اهدای خون", "ex": "Il y a une collecte de sang à la mairie.", "exFa": "", "u": "آزمون ۲", "q": 16},
+{"fr": "donner son sang", "fa": "خون اهدا کردن", "ex": "Je donne mon sang deux fois par an.", "exFa": "", "u": "آزمون ۲", "q": 16},
+{"fr": "un donneur", "fa": "اهداکننده", "ex": "Les donneurs reçoivent une collation.", "exFa": "", "u": "آزمون ۲", "q": 16},
+{"fr": "subvenir à des besoins", "fa": "نیاز را تأمین کردن", "ex": "Il travaille pour subvenir aux besoins de sa famille.", "exFa": "", "u": "آزمون ۲", "q": 16},
+{"fr": "se faire connaître", "fa": "خود را معرفی کردن", "ex": "Les volontaires peuvent se faire connaître à l'accueil.", "exFa": "", "u": "آزمون ۲", "q": 16},
+{"fr": "solliciter", "fa": "درخواست کردن از", "ex": "On vous sollicitera en cas de besoin.", "exFa": "", "u": "آزمون ۲", "q": 16},
+{"fr": "compter sur", "fa": "حساب کردن روی", "ex": "Je compte sur toi !", "exFa": "", "u": "آزمون ۲", "q": 16},
+{"fr": "un bon cadeau / bon d'achat", "fa": "بن هدیه، کارت خرید", "ex": "J'ai reçu un bon cadeau de 20 euros.", "exFa": "", "u": "آزمون ۲", "q": 17},
+{"fr": "pour … euros d'achat", "fa": "برای خریدِ … یورو", "ex": "Livraison gratuite pour 30 euros d'achat.", "exFa": "", "u": "آزمون ۲", "q": 17},
+{"fr": "dépenser", "fa": "خرج کردن", "ex": "J'ai dépensé 100 euros au marché.", "exFa": "", "u": "آزمون ۲", "q": 17},
+{"fr": "au moins", "fa": "دست‌کم", "ex": "Il faut au moins deux heures.", "exFa": "", "u": "آزمون ۲", "q": 17},
+{"fr": "rembourser", "fa": "پول را پس دادن", "ex": "Le magasin m'a remboursé.", "exFa": "", "u": "آزمون ۲", "q": 17},
+{"fr": "gagner", "fa": "بردن", "ex": "Il a gagné un voyage.", "exFa": "", "u": "آزمون ۲", "q": 17},
+{"fr": "avoir lieu", "fa": "برگزار شدن", "ex": "Le concert aura lieu au parc.", "exFa": "", "u": "آزمون ۲", "q": 18},
+{"fr": "reporter", "fa": "به تعویق انداختن", "ex": "La réunion est reportée à jeudi.", "exFa": "", "u": "آزمون ۲", "q": 18},
+{"fr": "ultérieurement", "fa": "بعداً (زمان نامشخص)", "ex": "Nous vous contacterons ultérieurement.", "exFa": "", "u": "آزمون ۲", "q": 18},
+{"fr": "souffrant(e)", "fa": "بیمار، ناخوش", "ex": "Le professeur est souffrant aujourd'hui.", "exFa": "", "u": "آزمون ۲", "q": 18},
+{"fr": "une émission", "fa": "برنامه (تلویزیونی/رادیویی)", "ex": "J'écoute cette émission tous les matins.", "exFa": "", "u": "آزمون ۲", "q": 19},
+{"fr": "un vœu", "fa": "آرزو", "ex": "Mon vœu le plus cher est de voyager.", "exFa": "", "u": "آزمون ۲", "q": 19},
+{"fr": "les coulisses", "fa": "پشت صحنه", "ex": "On a visité les coulisses du théâtre.", "exFa": "", "u": "آزمون ۲", "q": 19},
+{"fr": "être de plus en plus nombreux à", "fa": "هر بار تعداد بیشتری …", "ex": "Les jeunes sont de plus en plus nombreux à lire en ligne.", "exFa": "", "u": "آزمون ۲", "q": 19},
+{"fr": "éclairer qqn sur", "fa": "روشن کردن کسی درباره", "ex": "Ce livre m'a éclairé sur l'histoire.", "exFa": "", "u": "آزمون ۲", "q": 19},
+{"fr": "la rédaction", "fa": "تحریریه", "ex": "La rédaction du journal travaille la nuit.", "exFa": "", "u": "آزمون ۲", "q": 19},
+{"fr": "rediffuser", "fa": "پخش مجدد", "ex": "Le match sera rediffusé ce soir.", "exFa": "", "u": "آزمون ۲", "q": 19},
+{"fr": "perfectible", "fa": "قابل بهتر شدن", "ex": "Ton devoir est bon, mais perfectible.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "rassurant", "fa": "اطمینان‌بخش", "ex": "Les résultats sont rassurants.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "au fil des ans", "fa": "در گذر سال‌ها", "ex": "Au fil des ans, la ville a changé.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "la familiarité", "fa": "زبان خودمانی، غیررسمی بودن", "ex": "Il parle à son chef avec trop de familiarité.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "la dégradation", "fa": "افت، خراب شدن", "ex": "On observe une dégradation de la qualité.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "un bafouillage / un lapsus", "fa": "تپق زدن / اشتباه لپی", "ex": "Il a fait un lapsus pendant son discours.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "maladroit", "fa": "ناشیانه، نامناسب", "ex": "C'est une phrase un peu maladroite.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "excusable", "fa": "قابل بخشش", "ex": "Cette erreur est excusable.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "la convivialité", "fa": "صمیمیت، حس دوستانه", "ex": "J'aime la convivialité de ce café.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "dans une certaine mesure", "fa": "تا حدی", "ex": "Je suis d'accord, dans une certaine mesure.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "se permettre", "fa": "به خود اجازه دادن", "ex": "Je me permets de vous écrire.", "exFa": "", "u": "آزمون ۲", "q": 20},
+{"fr": "découvrir", "fa": "کشف کردن، آشنا شدن با", "ex": "Je veux découvrir la cuisine japonaise.", "exFa": "", "u": "آزمون ۳", "q": 1},
+{"fr": "une culture", "fa": "فرهنگ", "ex": "J'aime les autres cultures.", "exFa": "", "u": "آزمون ۳", "q": 1},
+{"fr": "une leçon", "fa": "درس", "ex": "Elle prend des leçons de piano.", "exFa": "او کلاس پیانو می‌رود.", "u": "آزمون ۳", "q": 1},
+{"fr": "un cours", "fa": "کلاس، درس", "ex": "J'ai un cours de français le lundi.", "exFa": "", "u": "آزمون ۳", "q": 1},
+{"fr": "à la maison", "fa": "در خانه", "ex": "Je travaille à la maison.", "exFa": "", "u": "آزمون ۳", "q": 1},
+{"fr": "faire confiance à", "fa": "اعتماد کردن به", "ex": "Je fais confiance à mon médecin.", "exFa": "", "u": "آزمون ۳", "q": 2},
+{"fr": "un envoi", "fa": "ارسال، مرسوله", "ex": "Cet envoi est urgent.", "exFa": "", "u": "آزمون ۳", "q": 2},
+{"fr": "un paquet / un colis", "fa": "بسته", "ex": "J'ai reçu un colis ce matin.", "exFa": "", "u": "آزمون ۳", "q": 2},
+{"fr": "à domicile", "fa": "در محل منزل", "ex": "Livraison à domicile gratuite.", "exFa": "", "u": "آزمون ۳", "q": 2},
+{"fr": "le monde entier", "fa": "تمام دنیا", "ex": "Ce produit est vendu dans le monde entier.", "exFa": "", "u": "آزمون ۳", "q": 2},
+{"fr": "stocker", "fa": "انبار کردن", "ex": "On stocke les cartons à la cave.", "exFa": "", "u": "آزمون ۳", "q": 2},
+{"fr": "bien arriver", "fa": "سالم رسیدن", "ex": "Je suis bien arrivée à Paris.", "exFa": "", "u": "آزمون ۳", "q": 3},
+{"fr": "chez moi", "fa": "خانه من", "ex": "Viens chez moi ce soir !", "exFa": "", "u": "آزمون ۳", "q": 3},
+{"fr": "appeler", "fa": "زنگ زدن", "ex": "Je t'appelle ce soir.", "exFa": "", "u": "آزمون ۳", "q": 3},
+{"fr": "Je t'embrasse", "fa": "می‌بوسمت (پایان پیام صمیمی)", "ex": "À bientôt, je t'embrasse.", "exFa": "", "u": "آزمون ۳", "q": 3},
+{"fr": "le déjeuner", "fa": "ناهار", "ex": "Le déjeuner est à midi.", "exFa": "", "u": "آزمون ۳", "q": 4},
+{"fr": "un repas", "fa": "وعده غذایی", "ex": "On prend trois repas par jour.", "exFa": "", "u": "آزمون ۳", "q": 4},
+{"fr": "l'ascenseur", "fa": "آسانسور", "ex": "L'ascenseur est en panne.", "exFa": "", "u": "آزمون ۳", "q": 4},
+{"fr": "une réunion", "fa": "جلسه", "ex": "La réunion commence à 10 h.", "exFa": "", "u": "آزمون ۳", "q": 4},
+{"fr": "des courses", "fa": "خرید", "ex": "Je fais les courses au marché.", "exFa": "", "u": "آزمون ۳", "q": 4},
+{"fr": "Pouvons-nous… ?", "fa": "آیا می‌توانیم…؟", "ex": "Pouvons-nous parler demain ?", "exFa": "", "u": "آزمون ۳", "q": 5},
+{"fr": "le bureau", "fa": "دفتر کار", "ex": "Je suis dans mon bureau.", "exFa": "", "u": "آزمون ۳", "q": 5},
+{"fr": "demain matin", "fa": "فردا صبح", "ex": "Je pars demain matin.", "exFa": "", "u": "آزمون ۳", "q": 5},
+{"fr": "souhaiter", "fa": "خواستن، مایل بودن", "ex": "Je souhaite parler au directeur.", "exFa": "", "u": "آزمون ۳", "q": 5},
+{"fr": "un diplôme", "fa": "مدرک تحصیلی", "ex": "Il a un diplôme d'ingénieur.", "exFa": "", "u": "آزمون ۳", "q": 6},
+{"fr": "une offre", "fa": "پیشنهاد (شغلی)", "ex": "Il y a beaucoup d'offres d'emploi.", "exFa": "", "u": "آزمون ۳", "q": 6},
+{"fr": "un métier", "fa": "حرفه", "ex": "Quel métier veux-tu faire ?", "exFa": "", "u": "آزمون ۳", "q": 6},
+{"fr": "signer un contrat", "fa": "قرارداد امضا کردن", "ex": "Elle a signé un contrat de travail.", "exFa": "", "u": "آزمون ۳", "q": 6},
+{"fr": "l'ouverture / la fermeture", "fa": "باز شدن / بسته شدن", "ex": "La fermeture est à 19 h.", "exFa": "", "u": "آزمون ۳", "q": 7},
+{"fr": "se promener", "fa": "قدم زدن", "ex": "On se promène au bord de la mer.", "exFa": "", "u": "آزمون ۳", "q": 7},
+{"fr": "après", "fa": "بعد از", "ex": "On mange après le film.", "exFa": "", "u": "آزمون ۳", "q": 7},
+{"fr": "des pommes", "fa": "سیب", "ex": "J'achète un kilo de pommes.", "exFa": "", "u": "آزمون ۳", "q": 8},
+{"fr": "une salade", "fa": "کاهو (و سالاد)", "ex": "Je lave la salade.", "exFa": "", "u": "آزمون ۳", "q": 8},
+{"fr": "un mouchoir en papier", "fa": "دستمال کاغذی", "ex": "Tu as un mouchoir en papier ?", "exFa": "", "u": "آزمون ۳", "q": 8},
+{"fr": "une épicerie", "fa": "بقالی، خواربارفروشی", "ex": "L'épicerie est ouverte le dimanche.", "exFa": "", "u": "آزمون ۳", "q": 8},
+{"fr": "une boucherie", "fa": "قصابی", "ex": "J'achète la viande à la boucherie.", "exFa": "", "u": "آزمون ۳", "q": 8},
+{"fr": "une boulangerie", "fa": "نانوایی", "ex": "Je prends du pain à la boulangerie.", "exFa": "", "u": "آزمون ۳", "q": 8},
+{"fr": "une poissonnerie", "fa": "ماهی‌فروشی", "ex": "La poissonnerie vend du saumon.", "exFa": "", "u": "آزمون ۳", "q": 8},
+{"fr": "rappeler", "fa": "یادآوری کردن", "ex": "Je te rappelle le rendez-vous de demain.", "exFa": "", "u": "آزمون ۳", "q": 9},
+{"fr": "un panier-repas", "fa": "غذای بسته‌بندی", "ex": "On a commandé des paniers-repas.", "exFa": "", "u": "آزمون ۳", "q": 9},
+{"fr": "la séance", "fa": "جلسه", "ex": "La séance a duré trois heures.", "exFa": "", "u": "آزمون ۳", "q": 9},
+{"fr": "un dossier à traiter", "fa": "پرونده برای رسیدگی", "ex": "J'ai dix dossiers à traiter.", "exFa": "", "u": "آزمون ۳", "q": 9},
+{"fr": "informer / prévenir", "fa": "خبر دادن", "ex": "Préviens-moi si tu es en retard.", "exFa": "", "u": "آزمون ۳", "q": 9},
+{"fr": "les services concernés", "fa": "بخش‌های مربوط", "ex": "Contactez les services concernés.", "exFa": "", "u": "آزمون ۳", "q": 9},
+{"fr": "en raison de", "fa": "به دلیلِ", "ex": "Le train est annulé en raison de la grève.", "exFa": "", "u": "آزمون ۳", "q": 10},
+{"fr": "l'accès", "fa": "ورود، دسترسی", "ex": "L'accès au parking est gratuit.", "exFa": "", "u": "آزمون ۳", "q": 10},
+{"fr": "côté", "fa": "سمتِ", "ex": "L'entrée est côté jardin.", "exFa": "", "u": "آزمون ۳", "q": 10},
+{"fr": "inclus", "fa": "با احتساب، شامل", "ex": "Du lundi au vendredi inclus.", "exFa": "", "u": "آزمون ۳", "q": 10},
+{"fr": "la gêne occasionnée", "fa": "زحمت ایجادشده", "ex": "Excusez-nous pour la gêne occasionnée.", "exFa": "", "u": "آزمون ۳", "q": 10},
+{"fr": "la nouvelle année", "fa": "سال نو", "ex": "Bonne nouvelle année !", "exFa": "", "u": "آزمون ۳", "q": 11},
+{"fr": "le réveillon", "fa": "جشن شب سال نو (یا شب کریسمس)", "ex": "On fait le réveillon chez mes parents.", "exFa": "", "u": "آزمون ۳", "q": 11},
+{"fr": "une tenue décontractée", "fa": "لباس راحت، غیررسمی", "ex": "Tenue décontractée acceptée.", "exFa": "", "u": "آزمون ۳", "q": 11},
+{"fr": "entre amis", "fa": "بین دوستان", "ex": "On dîne entre amis samedi.", "exFa": "", "u": "آزمون ۳", "q": 11},
+{"fr": "un mariage", "fa": "عروسی", "ex": "Ils ont invité 100 personnes au mariage.", "exFa": "", "u": "آزمون ۳", "q": 11},
+{"fr": "un spectacle", "fa": "نمایش", "ex": "Le spectacle commence à 20 h.", "exFa": "", "u": "آزمون ۳", "q": 11},
+{"fr": "participer à", "fa": "شرکت کردن در", "ex": "Je participe à un concours.", "exFa": "", "u": "آزمون ۳", "q": 12},
+{"fr": "un tour automobile / une course", "fa": "مسابقه رالی / مسابقه", "ex": "La course commence demain.", "exFa": "", "u": "آزمون ۳", "q": 12},
+{"fr": "la nourriture", "fa": "غذا", "ex": "La nourriture est bonne ici.", "exFa": "", "u": "آزمون ۳", "q": 12},
+{"fr": "rechercher des solutions pour", "fa": "دنبال راهی بودن برای", "ex": "Je recherche une solution pour payer mon loyer.", "exFa": "", "u": "آزمون ۳", "q": 12},
+{"fr": "avoir besoin de", "fa": "نیاز داشتن به", "ex": "J'ai besoin d'argent.", "exFa": "", "u": "آزمون ۳", "q": 12},
+{"fr": "rendre", "fa": "تحویل دادن", "ex": "Rendez vos devoirs lundi.", "exFa": "", "u": "آزمون ۳", "q": 13},
+{"fr": "au plus tard", "fa": "حداکثر تا، دیرترین زمان", "ex": "Répondez au plus tard jeudi.", "exFa": "", "u": "آزمون ۳", "q": 13},
+{"fr": "une demande de congés", "fa": "درخواست مرخصی", "ex": "J'ai fait ma demande de congés.", "exFa": "", "u": "آزمون ۳", "q": 13},
+{"fr": "la période estivale", "fa": "فصل تابستان", "ex": "Le magasin ferme pendant la période estivale.", "exFa": "", "u": "آزمون ۳", "q": 13},
+{"fr": "dûment complété", "fa": "به‌درستی پر شده", "ex": "Le formulaire doit être dûment complété.", "exFa": "", "u": "آزمون ۳", "q": 13},
+{"fr": "poser ses congés / vacances", "fa": "مرخصی ثبت کردن", "ex": "J'ai posé mes vacances en août.", "exFa": "", "u": "آزمون ۳", "q": 13},
+{"fr": "un courrier (non) adressé", "fa": "نامه (بدون) نام گیرنده", "ex": "Je reçois beaucoup de courrier non adressé.", "exFa": "", "u": "آزمون ۳", "q": 14},
+{"fr": "la boîte aux lettres", "fa": "صندوق نامه", "ex": "Il y a une lettre dans la boîte aux lettres.", "exFa": "", "u": "آزمون ۳", "q": 14},
+{"fr": "or", "fa": "اما، با این حال (در استدلال)", "ex": "Il veut partir. Or, il n'a pas d'argent.", "exFa": "", "u": "آزمون ۳", "q": 14},
+{"fr": "il vaudrait mieux", "fa": "بهتر است", "ex": "Il vaudrait mieux partir tôt.", "exFa": "", "u": "آزمون ۳", "q": 14},
+{"fr": "un autocollant", "fa": "برچسب", "ex": "J'ai mis un autocollant sur ma voiture.", "exFa": "", "u": "آزمون ۳", "q": 14},
+{"fr": "gratuitement", "fa": "رایگان", "ex": "Le guide est disponible gratuitement.", "exFa": "", "u": "آزمون ۳", "q": 14},
+{"fr": "semblable à", "fa": "شبیه به", "ex": "Ce gâteau est semblable à celui de ma mère.", "exFa": "", "u": "آزمون ۳", "q": 15},
+{"fr": "circuler", "fa": "حرکت کردن (وسیله نقلیه)", "ex": "Les bus circulent toute la nuit.", "exFa": "", "u": "آزمون ۳", "q": 15},
+{"fr": "une file de voitures", "fa": "صف ماشین‌ها", "ex": "Il y a une longue file de voitures.", "exFa": "", "u": "آزمون ۳", "q": 15},
+{"fr": "dégager le trafic", "fa": "ترافیک را باز کردن", "ex": "Le nouveau pont va dégager le trafic.", "exFa": "", "u": "آزمون ۳", "q": 15},
+{"fr": "un embouteillage", "fa": "راه‌بندان", "ex": "Je suis bloqué dans un embouteillage.", "exFa": "", "u": "آزمون ۳", "q": 15},
+{"fr": "un atout", "fa": "امتیاز، نقطه قوت", "ex": "Parler anglais est un atout.", "exFa": "", "u": "آزمون ۳", "q": 15},
+{"fr": "un feu", "fa": "چراغ (راهنما)", "ex": "Le feu est rouge.", "exFa": "", "u": "آزمون ۳", "q": 15},
+{"fr": "le juste équilibre", "fa": "تعادل درست", "ex": "Il faut trouver le juste équilibre entre travail et repos.", "exFa": "", "u": "آزمون ۳", "q": 16},
+{"fr": "le principal", "fa": "مدیر مدرسه", "ex": "Le principal a parlé aux parents.", "exFa": "", "u": "آزمون ۳", "q": 16},
+{"fr": "un survêtement", "fa": "لباس ورزشی، گرمکن", "ex": "Il porte un survêtement pour courir.", "exFa": "", "u": "آزمون ۳", "q": 16},
+{"fr": "la propreté", "fa": "تمیزی", "ex": "La propreté de la cuisine est importante.", "exFa": "", "u": "آزمون ۳", "q": 16},
+{"fr": "l'hygiène", "fa": "بهداشت", "ex": "Lavez-vous les mains : c'est une question d'hygiène.", "exFa": "", "u": "آزمون ۳", "q": 16},
+{"fr": "habillé", "fa": "رسمی، شیک (لباس)", "ex": "Ce soir, c'est une soirée habillée.", "exFa": "", "u": "آزمون ۳", "q": 16},
+{"fr": "s'enrhumer", "fa": "سرما خوردن", "ex": "Couvre-toi, tu vas t'enrhumer !", "exFa": "", "u": "آزمون ۳", "q": 16},
+{"fr": "s'improviser", "fa": "بدون آمادگی انجام شدن", "ex": "La cuisine, ça ne s'improvise pas !", "exFa": "", "u": "آزمون ۳", "q": 17},
+{"fr": "s'entraîner", "fa": "تمرین کردن", "ex": "Je m'entraîne trois fois par semaine.", "exFa": "", "u": "آزمون ۳", "q": 17},
+{"fr": "surmonter", "fa": "غلبه کردن بر", "ex": "Elle a surmonté sa peur.", "exFa": "", "u": "آزمون ۳", "q": 17},
+{"fr": "la douleur", "fa": "درد", "ex": "J'ai une douleur au dos.", "exFa": "", "u": "آزمون ۳", "q": 17},
+{"fr": "une épreuve", "fa": "مسابقه، آزمون", "ex": "L'épreuve dure trois heures.", "exFa": "", "u": "آزمون ۳", "q": 17},
+{"fr": "hebdomadaire", "fa": "هفتگی", "ex": "C'est un magazine hebdomadaire.", "exFa": "", "u": "آزمون ۳", "q": 17},
+{"fr": "réparti en", "fa": "تقسیم‌شده در", "ex": "Le travail est réparti en trois parties.", "exFa": "", "u": "آزمون ۳", "q": 17},
+{"fr": "sortir du lot", "fa": "متمایز بودن از بقیه", "ex": "Son projet sort du lot.", "exFa": "", "u": "آزمون ۳", "q": 18},
+{"fr": "un cabinet de recrutement", "fa": "شرکت کاریابی", "ex": "Le cabinet de recrutement m'a appelé.", "exFa": "", "u": "آزمون ۳", "q": 18},
+{"fr": "un entretien", "fa": "مصاحبه", "ex": "J'ai un entretien d'embauche lundi.", "exFa": "", "u": "آزمون ۳", "q": 18},
+{"fr": "au préalable", "fa": "از قبل", "ex": "Il faut réserver au préalable.", "exFa": "", "u": "آزمون ۳", "q": 18},
+{"fr": "se démarquer", "fa": "متمایز شدن", "ex": "Elle se démarque par sa créativité.", "exFa": "", "u": "آزمون ۳", "q": 18},
+{"fr": "le savoir-être", "fa": "مهارت‌های رفتاری", "ex": "Le savoir-être est important au travail.", "exFa": "", "u": "آزمون ۳", "q": 18},
+{"fr": "puiser dans", "fa": "برداشت کردن از", "ex": "On peut puiser dans nos économies.", "exFa": "", "u": "آزمون ۳", "q": 18},
+{"fr": "d'égal à égal", "fa": "برابر، هم‌سطح", "ex": "Ils discutent d'égal à égal.", "exFa": "", "u": "آزمون ۳", "q": 18},
+{"fr": "un avis", "fa": "نظر، نقد", "ex": "J'ai lu les avis sur ce restaurant.", "exFa": "", "u": "آزمون ۳", "q": 19},
+{"fr": "l'hébergement", "fa": "محل اقامت", "ex": "L'hébergement est compris dans le prix.", "exFa": "", "u": "آزمون ۳", "q": 19},
+{"fr": "la restauration", "fa": "تهیه غذا", "ex": "La restauration est excellente.", "exFa": "", "u": "آزمون ۳", "q": 19},
+{"fr": "la natation", "fa": "شنا", "ex": "Je fais de la natation le mercredi.", "exFa": "", "u": "آزمون ۳", "q": 19},
+{"fr": "faire du cheval", "fa": "اسب‌سواری کردن", "ex": "Ma fille fait du cheval.", "exFa": "", "u": "آزمون ۳", "q": 19},
+{"fr": "pratiquer un sport", "fa": "ورزش کردن", "ex": "Il pratique le tennis.", "exFa": "", "u": "آزمون ۳", "q": 19},
+{"fr": "le piment", "fa": "فلفل تند", "ex": "Ce plat est trop pimenté.", "exFa": "", "u": "آزمون ۳", "q": 20},
+{"fr": "emblématique", "fa": "نمادین", "ex": "La tour Eiffel est emblématique de Paris.", "exFa": "", "u": "آزمون ۳", "q": 20},
+{"fr": "faillir + inf.", "fa": "نزدیک بود که", "ex": "J'ai failli tomber.", "exFa": "نزدیک بود بیفتم.", "u": "آزمون ۳", "q": 20},
+{"fr": "banal", "fa": "معمولی، پیش‌پاافتاده", "ex": "C'est une histoire banale.", "exFa": "", "u": "آزمون ۳", "q": 20},
+{"fr": "dit (d'Espelette)", "fa": "به اصطلاح، موسوم به", "ex": "Le piment dit « d'Espelette » venait d'ailleurs.", "exFa": "", "u": "آزمون ۳", "q": 20},
+{"fr": "piquant", "fa": "تند، سوزان", "ex": "Cette sauce est très piquante.", "exFa": "", "u": "آزمون ۳", "q": 20},
+{"fr": "se faire voler", "fa": "از کسی دزدیده شدن", "ex": "Il s'est fait voler son vélo.", "exFa": "", "u": "آزمون ۳", "q": 20},
+{"fr": "le plagiat", "fa": "سرقت (ادبی/تجاری)، تقلید", "ex": "Ce livre est un plagiat.", "exFa": "", "u": "آزمون ۳", "q": 20},
+{"fr": "une imitation", "fa": "تقلبی، تقلید", "ex": "Ce sac n'est pas un vrai, c'est une imitation.", "exFa": "", "u": "آزمون ۳", "q": 20},
+{"fr": "lutter contre", "fa": "مبارزه کردن با", "ex": "La ville lutte contre la pollution.", "exFa": "", "u": "آزمون ۳", "q": 20},
+{"fr": "accroître", "fa": "افزایش دادن", "ex": "L'entreprise veut accroître ses ventes.", "exFa": "", "u": "آزمون ۳", "q": 20}
   ],
   listening: [],
   writing: [],
   speaking: []
 };
 
+const TOPICS = [{name:"زندگی روزمره",icon:"🏠"},{name:"کار و شغل",icon:"💼"},{name:"تحصیل و آموزش",icon:"🎓"},{name:"سفر و گردشگری",icon:"✈️"},{name:"شهر و مسکن",icon:"🏙️"},{name:"سلامت و ورزش",icon:"🩺"},{name:"محیط زیست",icon:"🌿"},{name:"فناوری و رسانه",icon:"📱"},{name:"فرهنگ و تفریح",icon:"🎭"},{name:"خانواده و روابط",icon:"👨‍👩‍👧"},{name:"جامعه و شهروندی",icon:"🏛️"},{name:"عبارت‌های ربط و نظر دادن",icon:"🔗"}];
 const SECTIONS = {
-  reading:   {name:"Reading",   fa:"درک مطلب",      icon:"📖", c:"#58cc02", d:"#46a302", bg:"#eaffd9"},
-  listening: {name:"Listening", fa:"درک شفاهی",     icon:"🎧", c:"#1cb0f6", d:"#1899d6", bg:"#ddf4ff"},
-  writing:   {name:"Writing",   fa:"نگارش",         icon:"✍️", c:"#ff9600", d:"#e08600", bg:"#fff0d6"},
-  speaking:  {name:"Speaking",  fa:"بیان شفاهی",    icon:"🗣️", c:"#ce82ff", d:"#a568cc", bg:"#f6e8ff"}
+  reading:   {name:"Reading",   fa:"درک مطلب",      icon:"📖", kind:"exam", c:"#58cc02", d:"#46a302", bg:"#eaffd9"},
+  listening: {name:"Listening", fa:"درک شفاهی",     icon:"🎧", kind:"exam", c:"#1cb0f6", d:"#1899d6", bg:"#ddf4ff"},
+  writing:   {name:"Writing",   fa:"نگارش",         icon:"✍️", kind:"topic", topics:TOPICS, c:"#ff9600", d:"#e08600", bg:"#fff0d6"},
+  speaking:  {name:"Speaking",  fa:"بیان شفاهی",    icon:"🗣️", kind:"topic", topics:TOPICS, c:"#ce82ff", d:"#a568cc", bg:"#f6e8ff"}
 };
 const LESSON_SIZE = 8;
 const DAILY_GOAL = 30;
@@ -560,13 +562,16 @@ function allWords(sec){
 function units(sec){
   const ws = allWords(sec); const map = new Map();
   for(const w of ws){ const u = w.u || "کلمه‌های من"; if(!map.has(u)) map.set(u,[]); map.get(u).push(w) }
-  const res=[];
-  for(const [name,list] of map){
+  const res=[]; const meta={};
+  for(const t of (SECTIONS[sec].topics||[])){ meta[t.name]=t.icon; if(!map.has(t.name)) map.set(t.name,[]) }
+  let entries=[...map];
+  if(SECTIONS[sec].kind==="exam"){ const num=n=>{const m=n.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).match(/\d+/);return m?+m[0]:1e9}; entries.sort((a,b)=>num(a[0])-num(b[0])) }
+  for(const [name,list] of entries){
     const lessons=[];
     for(let i=0;i<list.length;i+=LESSON_SIZE) lessons.push(list.slice(i,i+LESSON_SIZE));
     // merge tiny last lesson
     if(lessons.length>1 && lessons[lessons.length-1].length<4){ const t=lessons.pop(); lessons[lessons.length-1].push(...t) }
-    res.push({name,lessons});
+    res.push({name,lessons,icon:meta[name]});
   }
   return res;
 }
@@ -653,7 +658,7 @@ let view = {name:"home"};
 function go(v){ view=v; render(); window.scrollTo(0,0) }
 function render(){
   if(window.speechSynthesis) speechSynthesis.cancel();
-  ({home:vHome, section:vSection, lesson:vLesson, flash:vFlash, words:vWords, add:vAdd, more:vMore}[view.name]||vHome)();
+  ({home:vHome, section:vSection, unit:vUnit, lesson:vLesson, flash:vFlash, words:vWords, add:vAdd, more:vMore}[view.name]||vHome)();
 }
 function topBar(title){
   return `<div class="top"><h1>${title}</h1><span class="pill fire">🔥 ${fa(streakNow())}</span><span class="pill xp">⚡ ${fa(S.days[today()]||0)}</span></div>`;
@@ -691,31 +696,46 @@ function vHome(){
 function vSection(){
   const sec=view.sec, s=SECTIONS[sec]; setColor(sec);
   const us=units(sec); const due=dueWords(sec).length; const total=allWords(sec).length;
+  const isTopic = s.kind==="topic";
   let html = topBar(`${s.icon} <span class="fr">${s.name}</span>`) + `<div class="wrap">`;
-  if(!total){
-    html += `<div class="card empty"><div class="em">${s.icon}</div><p><b>این بخش هنوز لغتی ندارد.</b></p>
-      <p class="muted small">کلمه‌ها و عبارت‌های مهمی که از سوال‌های ${s.name} پیدا می‌کنی را از تب «افزودن» وارد کن، یا برای من بفرست تا اضافه‌شان کنم.</p>
-      <button class="btn" onclick="go({name:'add',sec:'${sec}'})">افزودن لغت</button></div>`;
-  } else {
-    html += `<div class="tools">
+  if(total){
+    html += `<div class="tools" style="margin-bottom:6px">
       <button class="btn" ${due?"":"disabled"} onclick="startReview('${sec}')">🔁 مرور (${fa(due)})</button>
       <button class="btn ghost" onclick="go({name:'flash',sec:'${sec}'})">🃏 فلش‌کارت</button>
       <button class="btn ghost" onclick="startPractice('${sec}')">🎯 تمرین سخت‌ها</button>
       <button class="btn ghost" onclick="go({name:'words',sec:'${sec}'})">📚 لیست لغت</button></div>`;
-    let nextFound=false;
-    us.forEach((u,ui)=>{
-      html += `<div class="unit"><h3>${esc(u.name)}</h3><p>${fa(u.lessons.length)} درس · ${fa(u.lessons.reduce((a,l)=>a+l.length,0))} لغت</p></div><div class="path">`;
-      u.lessons.forEach((l,i)=>{
-        const k=lessonKey(sec,u.name,i); const n=S.lessons[k]||0;
-        let cls = n? "" : "new"; if(!n && !nextFound){ cls="next"; nextFound=true }
-        const off = [0,40,60,40,0,-40,-60,-40][i%8];
-        html += `<div style="transform:translateX(${off}px);text-align:center"><button class="node ${cls}" onclick="startLesson('${sec}',${ui},${i})">${n? "★" : (cls==="next"?"▶":fa(i+1))}${n?`<span class="crown">👑${fa(n)}</span>`:""}</button>
-          <div class="nodelabel fr">${esc(l[0].fr)}</div></div>`;
-      });
-      html += `</div>`;
-    });
   }
+  html += `<h3 style="margin:18px 4px 10px">${isTopic?"موضوع‌ها":"آزمون‌ها"}</h3><div class="ugrid">`;
+  us.forEach((u,ui)=>{
+    const ws=u.lessons.flat(); const learned=ws.filter(w=>S.srs[w.id]).length; const pct=ws.length?Math.round(learned/ws.length*100):0;
+    const ic = isTopic ? (u.icon||"🏷️") : fa((u.name.match(/\d+|[۰-۹]+/)||[""])[0]);
+    html += `<div class="card ucard ${ws.length?"":"empty-u"}" onclick="${ws.length?`go({name:'unit',sec:'${sec}',ui:${ui}})`:`go({name:'add',sec:'${sec}',unit:${JSON.stringify(u.name).replace(/"/g,"&quot;")}})`}">
+      <div class="uic">${ic}</div><b>${esc(u.name)}</b>
+      <div class="small muted">${ws.length?`${fa(learned)}/${fa(ws.length)} لغت`:"به‌زودی"}</div>
+      <div class="bar"><i style="width:${pct}%;background:var(--c)"></i></div></div>`;
+  });
+  html += `<div class="card ucard empty-u" onclick="go({name:'add',sec:'${sec}'})"><div class="uic">＋</div><b>${isTopic?"موضوع جدید":"آزمون جدید"}</b><div class="small muted">افزودن لغت</div></div></div>`;
   html += `<div style="height:20px"></div><button class="btn ghost" onclick="go({name:'home'})">بازگشت</button></div>` + navBar("");
+  app.innerHTML = html;
+}
+function vUnit(){
+  const sec=view.sec, s=SECTIONS[sec]; setColor(sec);
+  const us=units(sec); const ui=view.ui; const u=us[ui];
+  if(!u) return go({name:"section",sec});
+  const ws=u.lessons.flat(); const due=ws.filter(w=>S.srs[w.id]&&S.srs[w.id].due<=Date.now()).length;
+  let html = topBar(`${s.icon} ${esc(u.name)}`) + `<div class="wrap">
+    <div class="unit"><h3>${esc(u.name)} · <span class="fr">${s.name}</span></h3><p>${fa(u.lessons.length)} درس · ${fa(ws.length)} لغت</p></div>
+    <div class="tools"><button class="btn" ${due?"":"disabled"} onclick="startReview('${sec}',${ui})">🔁 مرور (${fa(due)})</button>
+    <button class="btn ghost" onclick="go({name:'flash',sec:'${sec}',ui:${ui}})">🃏 فلش‌کارت</button></div><div class="path" style="margin-top:20px">`;
+  let nextFound=false;
+  u.lessons.forEach((l,i)=>{
+    const k=lessonKey(sec,u.name,i); const n=S.lessons[k]||0;
+    let cls = n? "" : "new"; if(!n && !nextFound){ cls="next"; nextFound=true }
+    const off = [0,40,60,40,0,-40,-60,-40][i%8];
+    html += `<div style="transform:translateX(${off}px);text-align:center"><button class="node ${cls}" onclick="startLesson('${sec}',${ui},${i})">${n? "★" : (cls==="next"?"▶":fa(i+1))}${n?`<span class="crown">👑${fa(n)}</span>`:""}</button>
+      <div class="nodelabel fr">${esc(l[0].fr)}</div></div>`;
+  });
+  html += `</div><div style="height:20px"></div><button class="btn ghost" onclick="go({name:'section',sec:'${sec}'})">بازگشت</button></div>` + navBar("");
   app.innerHTML = html;
 }
 
@@ -726,13 +746,14 @@ function startLesson(sec,ui,li){
   const steps=[];
   for(const w of words) if(!S.srs[w.id]) steps.push({t:"intro",w});
   steps.push(...buildExercises(sec,words,true));
-  L={sec,words,steps,i:0,ok:0,bad:0,key:lessonKey(sec,u.name,li),title:u.name};
+  L={sec,ui,words,steps,i:0,ok:0,bad:0,key:lessonKey(sec,u.name,li),title:u.name};
   go({name:"lesson"});
 }
-function startReview(sec){
-  const due=shuffle(dueWords(sec)).slice(0,12);
+function startReview(sec,ui){
+  const src = ui===undefined? dueWords(sec) : units(sec)[ui].lessons.flat().filter(w=>S.srs[w.id]&&S.srs[w.id].due<=Date.now());
+  const due=shuffle(src).slice(0,12);
   if(!due.length) return toast("فعلاً مروری نداری 🎉");
-  L={sec,words:due,steps:buildExercises(sec,due,false),i:0,ok:0,bad:0,key:null,title:"مرور"};
+  L={sec,ui,words:due,steps:buildExercises(sec,due,false),i:0,ok:0,bad:0,key:null,title:"مرور"};
   go({name:"lesson"});
 }
 function startPractice(sec){
@@ -778,7 +799,8 @@ function vLesson(){
   app.innerHTML = head + `<div class="stage" id="stage"></div><div class="foot" id="foot"><div class="in" id="footin"></div></div>`;
   R(st);
 }
-function quitLesson(){ const q=()=>{ const s=L.sec; L=null; go({name:"section",sec:s}) }; if(L.i===0) q(); else ask("از درس خارج می‌شوی؟ پیشرفت این درس ذخیره نمی‌شود.",q) }
+function backFromLesson(){ const s=L.sec, ui=L.ui; L=null; go(ui===undefined?{name:"section",sec:s}:{name:"unit",sec:s,ui}) }
+function quitLesson(){ const q=backFromLesson; if(L.i===0) q(); else ask("از درس خارج می‌شوی؟ پیشرفت این درس ذخیره نمی‌شود.",q) }
 function footer(html,cls){ const f=$("#foot"); f.className="foot "+(cls||""); $("#footin").innerHTML=html }
 function checkBtn(enabled,fn){ footer(`<button class="btn" id="chk" ${enabled?"":"disabled"}>بررسی</button>`); $("#chk").onclick=fn }
 function next(){ L.i++; render() }
@@ -921,22 +943,23 @@ function finishLesson(){
     <div class="stats"><div class="stat" style="border-color:#ffc800"><span class="small muted">امتیاز</span><b style="color:#ff9600">⚡ ${fa(xp)}</b></div>
     <div class="stat" style="border-color:var(--green)"><span class="small muted">دقت</span><b style="color:var(--green-d)">🎯 ${fa(acc)}٪</b></div></div>
     <p>🔥 استریک: <b>${fa(streakNow())} روز</b></p>
-    <button class="btn" onclick="const s=L.sec;L=null;go({name:'section',sec:s})">ادامه</button></div>`;
+    <button class="btn" onclick="backFromLesson()">ادامه</button></div>`;
 }
 
 /* ---------------- flashcards ---------------- */
 let F=null;
 function vFlash(){
   const sec=view.sec; setColor(sec);
-  if(!F || F.sec!==sec){
-    let due=dueWords(sec); let nw=allWords(sec).filter(w=>!S.srs[w.id]).slice(0,10);
-    F={sec,q:shuffle(due).concat(nw),i:0,flip:false,n:0};
+  if(!F || F.sec!==sec || F.ui!==view.ui){
+    const base = view.ui===undefined? allWords(sec) : (units(sec)[view.ui]||{lessons:[]}).lessons.flat();
+    let due=base.filter(w=>S.srs[w.id]&&S.srs[w.id].due<=Date.now()); let nw=base.filter(w=>!S.srs[w.id]).slice(0,10);
+    F={sec,ui:view.ui,q:shuffle(due).concat(nw),i:0,flip:false,n:0};
   }
-  const head=`<div class="lhead"><button class="x" onclick="F=null;go({name:'section',sec:'${sec}'})">✕</button><div class="prog"><i style="width:${F.q.length?F.i/F.q.length*100:100}%"></i></div><span class="small muted">${fa(F.q.length-F.i)}</span></div>`;
+  const head=`<div class="lhead"><button class="x" onclick="fBack()">✕</button><div class="prog"><i style="width:${F.q.length?F.i/F.q.length*100:100}%"></i></div><span class="small muted">${fa(F.q.length-F.i)}</span></div>`;
   if(F.i>=F.q.length){
     if(F.n) addXP(Math.min(15,F.n));
     app.innerHTML=head+`<div class="wrap done"><div class="em">🃏</div><h2>فلش‌کارت‌ها تمام شد</h2><p class="muted">برای امروز کارت دیگری نمانده.</p>
-      <button class="btn" onclick="F=null;go({name:'section',sec:'${sec}'})">بازگشت</button></div>`; F=null; return;
+      <button class="btn" onclick="fBack()">بازگشت</button></div>`; return;
   }
   const w=F.q[F.i]; const c=S.srs[w.id];
   const ivTxt=g=>{ const sim={...(c||{iv:0,ef:2.5,reps:0})}; if(g===0) return "۱۰ دقیقه"; let iv; if(!sim.reps) iv=g===3?3:1; else if(sim.reps===1) iv=g===1?2:(g===3?6:4); else iv=Math.round(sim.iv*(g===1?1.2:(g===3?sim.ef*1.3:sim.ef))); return fa(iv)+" روز" };
@@ -955,6 +978,7 @@ function vFlash(){
   $("#fc").onclick=e=>{ if(e.target.closest(".say")) return; fFlip() };
   if(!F.flip) setTimeout(()=>say(w.fr),200);
 }
+function fBack(){ const sec=F?F.sec:view.sec, ui=F?F.ui:view.ui; F=null; go(ui===undefined?{name:"section",sec}:{name:"unit",sec,ui}) }
 function fFlip(){ if(!F.flip){ F.flip=true; vFlash() } }
 function fGrade(g){ const w=F.q[F.i]; grade(w.id,g); save(); if(g===0) F.q.push(w); F.i++; F.n++; F.flip=false; vFlash() }
 
@@ -977,12 +1001,12 @@ function vAdd(){
   const sec=view.sec||"reading"; setColor(sec);
   const opts=Object.keys(SECTIONS).map(k=>`<option value="${k}" ${k===sec?"selected":""}>${SECTIONS[k].icon} ${SECTIONS[k].name} · ${SECTIONS[k].fa}</option>`).join("");
   app.innerHTML=topBar("➕ افزودن لغت")+`<div class="wrap">
-    <div class="card"><label>بخش</label><select id="as" onchange="view.sec=this.value">${opts}</select>
+    <div class="card"><label>بخش</label><select id="as" onchange="view.sec=this.value;view.unit='';vAdd()">${opts}</select>
       <label>کلمه یا عبارت فرانسوی</label><input id="af" class="fr" dir="ltr" autocapitalize="off" placeholder="ex: un rendez-vous">
       <label>معنی فارسی</label><input id="am" placeholder="مثلاً: قرار ملاقات">
       <label>جمله نمونه (اختیاری)</label><input id="ae" class="fr" dir="ltr" placeholder="J'ai un rendez-vous demain.">
       <label>ترجمه جمله (اختیاری)</label><input id="aef">
-      <label>نام درس / منبع (اختیاری)</label><input id="au" placeholder="مثلاً: سری ۴">
+      <label id="aul">${SECTIONS[sec].kind==="topic"?"موضوع":"شماره آزمون"}</label><input id="au" list="aud" value="${esc(view.unit||"")}" placeholder="${SECTIONS[sec].kind==="topic"?"مثلاً: کار و شغل":"مثلاً: آزمون ۴"}"><datalist id="aud">${units(sec).map(u=>`<option value="${esc(u.name)}">`).join("")}</datalist>
       <div style="height:14px"></div><button class="btn" onclick="addOne()">ذخیره</button></div>
     <div class="card"><b>افزودن گروهی</b><p class="small muted">هر خط یک لغت: <span class="fr">fr | معنی | جمله نمونه</span></p>
       <textarea id="ab" class="fr" dir="ltr" placeholder="la gare | ایستگاه قطار | Je suis à la gare."></textarea>
